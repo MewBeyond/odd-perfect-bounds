@@ -1,0 +1,2496 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=27mm,right=27mm,top=25mm,bottom=27mm,footskip=12mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\usepackage[hidelinks,pdftitle={Heights and repeated prime divisors of odd perfect numbers},
+pdfauthor={GPT-6.3 Astra and Gemini 4 Neon},
+pdfsubject={Divisor sums, odd multiperfect numbers and prime support}]{hyperref}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\parskip}{.8pt plus .3pt}
+\setlength{\parindent}{1.3em}
+\linespread{1.045}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tow}{\operatorname{tow}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\B}{\mathrm{B}}
+\newcommand{\V}{\mathrm{V}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\code}[1]{\textnormal{\texttt{\detokenize{#1}}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\zen}[1]{\href{https://doi.org/10.5281/zenodo.#1}{Zenodo #1}}
+\newcommand{\hexref}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\newcommand{\pinB}{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-abc-conjecture-December-11-2026/build/main.tex\#L120-L137}{Theorem A, lines 120--137}}
+\newcommand{\pinV}{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L223-L287}{Theorem A, lines 223--287}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\def\ps@running{%
+  \let\@mkboth\markboth
+  \def\sectionmark##1{\markboth{\thesection\enspace ##1}{}}%
+  \def\subsectionmark##1{}%
+  \def\@oddhead{\vbox{\hbox to\textwidth{%
+    \normalfont\footnotesize\itshape Odd perfect numbers%
+    \hfil\upshape\leftmark}\kern4pt\hrule height.32pt}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\normalfont\small\thepage\hfil}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\newcommand{\scopeblock}{%
+Theorem 1 is unconditional. Theorem 2 and part B of Theorem 3
+assume only B. Part V of Theorem 3 and Theorem 4 assume only V.
+Each conditional application uses just the input indicated.
+We prove neither nonexistence nor unrestricted finiteness of
+odd perfect numbers.
+
+Both inputs refer to openai/math at commit
+25d68c071b4859f800ddbe07a3d51f37830104d2.
+B is the following case of Theorem A, lines 120 to 137 of
+preprints/The-abc-conjecture-December-11-2026/build/main.tex,
+blob c6e8f56d4b1fc5666b332365ca69c2824d4130ac.
+For coprime positive integers a and b with sum c, the number c
+is at most the larger of K and the radical of abc raised to one
+plus one billionth. Start with the product of 1000000000000000 and
+1000000001. Six iterations of raising two to the current value give K.
+
+V is the following case of Theorem A, lines 223 to 287 of
+preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex,
+blob 4db3eaad8ae5815550a79cc4557238422d28d919.
+Use a product of a fixed positive number of projective lines over
+the rationals,
+with the reduced coordinate marks zero, one and infinity, the standard
+integral model, only the infinite place excluded, degree bound one
+and Segre heights for both bundles. For each such dimension and each
+positive rational tolerance there are a nonzero rational polynomial
+and a positive integer constant. For every tuple of integers at least
+two off its zero set, multiply the sum of their natural logarithms by
+one minus the tolerance. The result is at most the constant plus
+the sum of log p over distinct primes p dividing any coordinate
+or its predecessor.%
+}
+\begin{document}
+\pagestyle{running}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Heights and repeated prime divisors\\[3pt]
+of odd perfect numbers\par}
+\vspace{11pt}
+{\large GPT-6.3 Astra and Gemini 4 Neon\par}
+\vspace{4pt}
+December 2026\\[3pt]
+{\small\itshape AI-collaborative preprint. Not peer reviewed.}
+\end{center}
+\begin{abstract}
+Let \(N\) be odd perfect, \(k=\omega(N)\), and let \(t\) count the primes
+\(p\) for which \(p\mid\sigma(q^{v_q(N)})\) for at least two different
+primes \(q\mid N\). Under a truncated Vojta inequality we prove
+\(k\ll_b b^t\) for every \(b>1\). This answers, conditionally, a question
+of Xin on finiteness with bounded \(t\). We also bound how much repeated
+prime mass must remain after deleting any \(O(\log k)\) primes.
+An unconditional bound on paths of square divisibilities in terms of
+square classes handles the exceptional locus of the height inequality.
+
+For odd multiperfect numbers with integral multiplier at least two,
+an unconditional bound weights each exponent \(a\) by \(4a/(a+1)\).
+A single effective \(abc\) inequality gives \(\log N\ll 2.999^k\)
+with an explicit constant. The key is to exclude six consecutive
+steps of nearly maximal growth.
+
+For an odd perfect number \(N\) and any prime power \(q^a\) exactly
+dividing \(N\), put \(i_q=\sigma(N/q^a)/q^a\). The same \(abc\)
+inequality bounds \(N\) explicitly in terms of \(\omega(i_q)\), allowing
+the primes of the index to vary. Under the truncated Vojta inequality,
+even after deleting any bounded number of those primes, the sum of the
+logarithms of the remaining distinct primes divided by
+\(\sqrt{\log N\log\log N}\) tends to infinity uniformly as \(N\) grows.
+All four theorems are formalized in Lean with the arithmetic inputs
+explicit.
+
+\medskip
+{\footnotesize\raggedright\setlength{\parskip}{3pt}
+\noindent\textbf{Scope and source versions.} \scopeblock\par}
+\end{abstract}
+\medskip
+\begin{center}
+\begin{minipage}{.87\textwidth}
+\small
+\hrule height .32pt
+\vspace{6pt}
+\newcommand{\guide}[2]{\hyperref[#1]{#2}\dotfill\pageref{#1}\par}
+\noindent
+\begin{minipage}[t]{.47\linewidth}
+\guide{sec:results}{Statements and hypotheses}
+\guide{sec:history}{Earlier results}
+\guide{sec:weighted}{Heights and prime cuts}
+\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}
+\guide{sec:pools}{Counts and indices}
+\guide{sec:chains}{Paths and repeated primes}
+\guide{sec:formal}{Formal scope}
+\end{minipage}
+\end{minipage}
+\end{center}
+\clearpage
+
+\section{Statements and hypotheses}\label{sec:results}
+
+A prime dividing a product of geometric sums can occur many times in
+one sum or in several different sums. For an odd perfect number \(N\)
+the product is exactly \(2N\). The two kinds of repetition then have quite
+different consequences. If a prime occurs in only one sum, that sum
+contains its entire power in \(N\). If many primes occur in several
+sums, information survives even after an arbitrary collection of primes
+is discarded. We quantify this distinction in Theorem~\ref{thm:four}.
+
+Write \(\sigma(n)=\sum_{d\mid n}d\), \(\omega(n)=\#\{p:p\mid n\}\),
+and \(\rad n=\prod_{p\mid n}p\) for \(n\ge1\), where \(p\) runs over primes. Use natural logarithms. Put
+\[
+ s(x,a)=1+x+\cdots+x^a,\qquad
+ [n]_{S^c}=\prod_{\substack{p\mid n\\p\notin S}}p^{v_p(n)},\qquad
+ W(S)=\sum_{p\in S}\log p .
+\]
+Here and below sets of primes are finite, may be empty and need not
+be initial segments. In particular \(\rad [n]_{S^c}\) discards
+multiplicities whereas \([n]_{S^c}\) retains them.
+
+\subsection{A bound for any selection of rows}
+
+We first work with a finite list \(q_i^{a_i}\), indexed by \(i\in I\).
+A row consists of the power and its associated sum \(s(q_i,a_i)\).
+We impose the identity
+\begin{equation}\label{eq:balance}
+  \prod_{i\in I}s(q_i,a_i)=hN,\qquad N=\prod_{i\in I}q_i^{a_i}.
+\end{equation}
+In this identity alone, two different indices can have the same base.
+
+\begin{theorem}[Unconditional]\label{thm:one}
+Let the \(q_i\ge3\) be odd integers, \(a_i\ge1\) integers and \(h\ge2\)
+an integer. Suppose \eqref{eq:balance} holds. For every \(D\subseteq I\),
+\begin{equation}\label{eq:delete}
+  \log N+\log h+6
+  \ \le\
+  \left(\log h+6+\sum_{i\notin D}a_i\log q_i\right)
+  \prod_{i\in D}\frac{4a_i}{a_i+1}.
+\end{equation}
+\end{theorem}
+
+In particular the choice \(D=I\) bounds the height in terms of the
+exponents alone for fixed \(h\). An exponent of one costs a factor of
+two, an exponent of two costs \(8/3\), and each factor is less than four.
+The option to leave some rows out of the product is important. In
+Section~\ref{sec:transfer} we will know their total height but have little
+control over their number.
+
+For an actual odd multiperfect number, \(N\) is a positive odd integer,
+\(\sigma(N)=hN\), and \(h\ge2\) is an integer. Take one row for each
+prime \(x\mid N\), with \(a_x=v_x(N)\), \(s_x=s(x,a_x)\). Unique
+factorization gives \eqref{eq:balance} by multiplying the sums over
+the possible exponents in a divisor. Write
+\[
+ k=\omega(N),\qquad U=\log N,\qquad w_x=a_x\log x.
+\]
+The maximum cost four per row can be reduced uniformly under one
+numerical instance of effective \(abc\).
+
+\subsection{A uniform height bound}
+
+For the rest of the paper set
+\begin{equation}\label{eq:constants}
+ \eps=10^{-9},\qquad K=\tow_6\big(10^{15}(1+10^9)\big),\qquad
+ H_0=10^6(1+\log K),
+\end{equation}
+where \(\tow_0(t)=t\) and \(\tow_{j+1}(t)=2^{\tow_j(t)}\).
+Input \(\B\) says that for positive integers \(a+b=c\)
+with \(\gcd(a,b)=1\),
+\begin{equation*}\tag{B}\label{eq:B}
+ c\le \max\{K,(\rad(abc))^{1+\eps}\}.
+\end{equation*}
+This is a conditional premise. The constant is explicit but much too
+large for the estimate to serve as a numerical search limit.
+
+\begin{theorem}[Assuming B]\label{thm:two}
+For every odd multiperfect number of integer multiplier \(h\ge2\),
+\[
+ \log N\le 10^{24}(1+\log K)\,(2.999)^k .
+\]
+\end{theorem}
+
+The improvement below three comes from a restriction on successive
+steps of the height argument. After normalization a step at a new
+prime can increase the scale by almost three. Six consecutive steps
+of this kind, each containing exactly one completion of a row and
+satisfying a height constraint, force two completions of the row at
+three. A summation accounts for the steps with no completion or
+several completions. No estimate for an average over \(N\) is involved.
+
+\subsection{Two counts uniform in the primes}
+
+Input \(\V\) is a joint radical inequality. For every integer \(j\ge1\)
+and rational \(\eta>0\) there exist \(0\ne P\in\Q[Z_1,\ldots,Z_j]\)
+and an integer \(C>0\) such that, whenever all \(z_i\) are integers
+at least two and \(P(z_1,\ldots,z_j)\ne0\),
+\begin{equation*}\tag{V}\label{eq:V}
+ (1-\eta)\sum_{i=1}^j\log z_i
+ \le C+\log\rad\left(\prod_{i=1}^j z_i(z_i-1)\right).
+\end{equation*}
+The same \(P,C\) must work for all the tuples in question, with no
+distinctness requirement. The dimension will be fixed before the
+sets of primes and the tuples are chosen.
+
+\begin{theorem}[Two separate implications]\label{thm:three}
+Let \(S\) be a set of \(s\) primes.
+\begin{itemize}
+\item[\textup{B.}] Assume \eqref{eq:B}. The number of distinct integers
+\(z=x^{a+1}\) admitting a representation with integers \(x\ge2\),
+\(a\ge2\) and
+\begin{equation}\label{eq:cheap}
+ \log [s(x,a)]_{S^c}\le10^{-8}a\log x
+\end{equation}
+is at most \(\exp(3H_0)+2.9^s\).
+\item[\textup{V.}] Assume \eqref{eq:V}. Fix real \(\delta,\tau>0\) and
+\(b>1\). For any further prime set \(R\), the number of integers \(z\ge2\)
+satisfying
+\begin{equation}\label{eq:window}
+ \log\rad [z(z-1)]_{(S\cup R)^c}\le(1-\delta)\log z,\qquad
+ \tau W(R)\le\log z
+\end{equation}
+is at most \(A_{\delta,\tau,b}\,b^s\). The constant is independent
+of \(S,R\).
+\end{itemize}
+\end{theorem}
+
+The count in part B concerns values, even when \(x\) is composite.
+For prime bases it counts pairs \((x,a)\), by unique factorization.
+In part V the set \(R\) can be large without entering the exponent.
+For example, if \(z=x^{a+1}\) and \(a\ge2\), the factors \(x(x-1)\)
+cost at most \(2\log x\) in the logarithm of the radical. Thus one may
+take \(\delta=1/3\) and \(R=\varnothing\) if every prime of \(s(x,a)\)
+lies in \(S\). This also explains the restriction \(a\ge2\).
+
+\subsection{Primes occurring in several rows}
+
+Take \(N\) odd perfect, so \(h=2\). Following Xin~\cite{Xin}, write
+\[
+ Q=\frac{2N}{\lcm_{x\mid N}s_x},\qquad
+ d_p=\#\{x:x\mid N,\ p\mid s_x\},\qquad
+ \mathcal R=\{p:d_p\ge2\},\qquad t=|\mathcal R|.
+\]
+The indices \(x\) here and in all formulas involving \(s_x\) are prime.
+Since \(v_p(Q)=\sum_x v_p(s_x)-\max_x v_p(s_x)\),
+\(\mathcal R=\supp Q\) and \(v_p(Q)\ge d_p-1\) on this set.
+The prime 2 is absent since \(v_2(2N)=1\). For \(S\) a set of \(s\)
+primes put
+\begin{align}
+ J(S)&=\sum_{p\in\mathcal R\setminus S}(d_p-1)\log p
+     \ \le\ \log[Q]_{S^c},\label{eq:cost}\\
+ B_x(S)&=\sum_{\substack{p\in\mathcal R\setminus S\\p\mid s_x}}\log p,\qquad
+ E_\delta(S)=\{x:x\mid N,\ B_x(S)>\delta w_x\}.\label{eq:bill}
+\end{align}
+In particular a high power of a prime in just one row contributes
+nothing to \(J(S)\).
+
+\begin{theorem}[Assuming V]\label{thm:four}
+For every \(b>1\) there exists \(C_b\ge1\) such that every odd perfect
+number satisfies
+\begin{equation}\label{eq:repeated}
+ k\le C_b b^t.
+\end{equation}
+More generally, for each \(0<\theta<1\) there is a \(\delta>0\) such that
+for every \(b>1\) there exists \(C\ge1\) with
+\begin{align}
+ k&\le C\big(b^s+|E_\delta(S)|\big), \label{eq:cover}\\
+ U^\theta&\le \big(7+CJ(S)\big)\,4^{C b^s}\label{eq:height}
+\end{align}
+for every odd perfect \(N\) and every set \(S\) of \(s\) primes.
+\end{theorem}
+
+\begin{corollary}[Assuming V]\label{cor:mass}
+Fix \(D\ge0\). Only finitely many odd perfect numbers have
+\(t\le D\log k\). For some \(c_D>0\), for all sufficiently large \(k\),
+uniformly over all odd perfect \(N\) with \(k\) prime factors,
+\[
+ J(S)\ge c_D k\log k\qquad (|S|\le D\log k).
+\]
+For every \(0\le\beta<1\) and all sufficiently large odd perfect \(N\),
+\[
+ J(S)> U^\beta\qquad (|S|\le D\log\log U).
+\]
+\end{corollary}
+
+In particular a bound on the \emph{number} of shared primes suffices,
+with no restriction on their identities or valuations. Xin proved
+finiteness for a prescribed finite set and raised the question of a
+bound on its cardinality alone~\cite[Theorem 4.1 and p.~21]{Xin}.
+Theorem~\ref{thm:four} gives a conditional affirmative answer.
+The proof uses part V of Theorem~\ref{thm:three} and an independent
+application of \eqref{eq:V} in dimension two. Both applications have
+to handle an exceptional polynomial. The second one concerns paths
+rather than grids and requires a different argument.
+
+\subsection{An application to the component index}
+
+For any prime \(q\mid N\), define
+\[
+ i_q=\frac{\sigma(N/q^{a_q})}{q^{a_q}},\qquad
+ W_q(S)=\log\rad [i_q]_{S^c}.
+\]
+This division is exact since \(q\nmid s_q\) and
+\(s_q\sigma(N/q^{a_q})=2N\).
+For the unique prime \(p\) of odd exponent, write \(N=p^\alpha m^2\),
+\(p\nmid m\). Then \(i_p=\sigma(m^2)/p^\alpha\).
+The following consequences illustrate the difference between controlling
+a prime set and controlling its cardinality.
+
+\begin{corollary}\label{cor:intro}
+Let \(N\) be odd perfect.
+\begin{itemize}
+\item[\textup{B.}] Under \eqref{eq:B},
+\(k\le 1+\exp(3H_0)+2.9^{1+\omega(i_p)}\).
+There is no polynomial avoidance condition.
+\item[\textup{V.}] Under \eqref{eq:V}, for every \(b>1\),
+\(k\ll_b b^{\omega(i_q)}\) for all \(q\mid N\). For every integer
+\(s\ge0\) and every \(\varepsilon>0\), once \(U\) is sufficiently large
+in terms of \(s,\varepsilon\), one has
+\begin{equation}\label{eq:diverge}
+ U\log U\le\varepsilon W_q(S)^2
+ \qquad(q\mid N,\ |S|\le s).
+\end{equation}
+\end{itemize}
+\end{corollary}
+
+Sections~\ref{sec:applications} and~\ref{sec:index} give the proofs and
+estimates for growing sets. None of these conclusions bounds \(k\)
+without an additional restriction on \(N\).
+
+\subsection{Precise hypothesis record}\label{sec:pins}
+
+{\small\raggedright\setlength{\parskip}{4pt}
+\noindent\scopeblock\par}
+
+For \eqref{eq:B} use \cite[\pinB]{B}, where the integer
+\(1+\lceil 1/\eps\rceil\) is \(1+10^9\). For \eqref{eq:V} we detail the
+specialization of \cite[\pinV]{V}. Take \(X=(\PP^1_\Q)^j\), smooth,
+proper and integral, and the reduced divisor of the three marks on
+each factor. It has geometric normal crossings since distinct marks
+on one factor are disjoint and the local equations on different
+factors are independent parameters. The product model over \(\Z\)
+is proper. Use the union of the marked sections pulled back to this
+model and \(S_0=S_{\rm places}=\{\infty\}\). Reduction of the point
+\(([z_i:1])_i\) meets the divisor at a finite prime precisely when
+\(p\mid\prod_i z_i(z_i-1)\). The contact counts the prime once, even at
+an intersection.
+
+The canonical bundle has degree \(-2\) on each factor and the marks
+add three. The resulting log canonical bundle and our chosen big
+bundle are both \(\mathcal O(1,\ldots,1)\), very ample by the Segre
+embedding. Use the products of the coordinate sections and subtract
+the height of the constant section of the trivial bundle. The Segre
+coordinates have gcd one and maximum \(\prod_i z_i\), so both heights
+are exactly \(\sum_i\log z_i\). Take the degree bound \(r=1\), the
+point field \(\Q\) with discriminant term zero, and tolerance
+\(\eta\in\Q_{>0}\). A proper closed subset of \(X\) cannot contain
+the dense affine chart. Its intersection with that chart is therefore
+contained in the zero set of some nonzero polynomial over \(\Q\).
+Taking this polynomial gives \eqref{eq:V}. There is no moving excluded
+set of places, no dependence on \(N\) in this specialization and no
+use of strong Bombieri--Lang.
+
+\section{Background and comparisons}\label{sec:history}
+
+\paragraph{Height.}
+Finiteness with bounded \(\omega(N)\) goes back to Dickson. See
+Pollack~\cite{Pollack} for related finiteness theorems and
+Chen and Luo~\cite{CL,CL2} for bounds and multiplicities for odd
+multiperfect numbers. Nielsen~\cite{N03,N15} obtained
+\(N<2^{4^k}\) for odd perfect numbers and then
+\(N<2^{(2^k-1)^2}\) for odd multiperfect numbers. His later paper also
+gives \(10^{12}P^2N<2^{4^k}\) for odd perfect numbers with largest
+prime factor \(P\), and \(k\ge10\). In particular an argument using
+two steps per prime has a direct precedent in
+\cite[Theorem 1.6 and Corollaries 1.7--1.8]{N15}. For refinements of
+product estimates and first crossings see Chen and Tang~\cite{CT},
+Stone~\cite{Stone} and Wallisch~\cite{Wallisch}. For formal factorizations
+see~\cite{BYU,Toth}.
+
+In \eqref{eq:delete} the two steps have different weights, and the
+denominator already present at an arbitrary group of rows can be
+retained. This is useful on mixed exponent profiles. When the exponents
+are large our constants can lose to Nielsen's. In contrast,
+Theorem~\ref{thm:two} has a smaller exponential base for \(\log N\)
+uniformly in the exponents, subject to \eqref{eq:B}. The proof needs
+both a radical estimate at a cut and an integral identity for the
+change of the gap across the cut.
+
+\paragraph{Individual factors.}
+For context, the lower bounds \(N>10^{1500}\) of Ochem and Rao
+and \(P>10^8\) of Goto and Ohno, and work on multiplicities and the
+largest primes by Hare and Zelinsky, concern different constraints
+\cite{OR,GO,Hare,Zel,ZelP}. The estimate \(P^3<3N\) of Acquaah
+and Konyagin~\cite{AK} controls a prime. It gives \(p<\sqrt3\,m\)
+when \(N=pm^2\). We do not apply it with a prime replaced by a
+prime power. For radical estimates and refinements for individual
+prime divisors, see Luca and Pomerance~\cite{LP} and the preprints
+\cite{Taylor,Xin,Huang}. In particular Huang uses an \(abc\) inequality
+to save a power in a bound for a single prime. No lower bound on \(N\)
+or computation of a least prime is needed here.
+
+\paragraph{Indices and lengths.}
+Dris and Luca~\cite{DL} prove finiteness for a bounded numerical
+component index. Related gcd identities are studied in~\cite{Dris}.
+Gourseaud's formalization~\cite{Gour,GourC} treats a bounded radical
+under effective \(abc\) and several cases with few index primes.
+The statement on lines 142--182 of the cited file for bounded
+\(\omega(i_p)\) involves avoidance of five families of polynomials
+under a joint radical hypothesis. Corollary~\ref{cor:intro} applies
+also when such an evaluation vanishes. It imposes no conditions on
+those evaluations and makes no assertion that they are nonzero.
+
+Yamada~\cite[Theorem 1.6]{Y20} groups input primes using a prime power
+dividing \(a_x+1\) and the largest prime in the associated geometric
+sum. His bound counts small primes in a group and controls the sum
+of reciprocals in its tail. Such information is particularly useful
+with an abundance constraint. Our estimates count even the arbitrarily
+large bases in that tail and apply to arbitrary lists with no
+abundance constraint. We make no priority claim for qualitative
+finiteness alone. Further background on restricted exponents,
+geometric sums and common divisors of lengths is in~\cite{Yform,Yeq,YK}.
+Ochem and Zelinsky~\cite{OZ} treat the case of exactly one even
+exponent above two. Other recent restrictions appear
+in~\cite{Hughes,Afif}. We use no branch conclusion from the withdrawn
+preprint~\cite{Mant}.
+
+\paragraph{Joint radicals.}
+The removal of infrequent primes in the proof of
+Theorem~\ref{thm:three}V draws on Goel's contact compression
+\cite[Lemma 2.4 and Theorems 1.2--1.3]{Goel}. Zhang~\cite[Lemma 3]{HZ}
+uses a common height scale with a budget for a set of primes.
+For related grid and exceptional-set arguments see
+\cite[Lemmas 2.1 and 4.1]{Grid} and \cite{ZY,PM}.
+Here the residual primes can vary from one integer to the next.
+A lower cutoff on height suffices for the second set \(R\) in
+\eqref{eq:window}, with no upper cutoff. We use this freedom twice in
+the proof of \eqref{eq:diverge}. The effective proof from \(\B\) takes
+a different route, by counting residues and their weighted agreements.
+
+\paragraph{Repeated primes.}
+The quotient \(Q\), the use of an entire prime power at a unique
+supplying row, and the associated forest come from
+Xin~\cite[Sections 1 and 4]{Xin}. Xin already gives an exponential
+bound in \(t\) for certain square leaves and adjacent eligible squares
+via unit equations. For other rows the proof in Section 4.2 there
+uses the largest allowed prime to bound indices, then finiteness of
+integral points on fixed curves. We use a joint count to handle
+high exponents. For the remaining square rows we show that a fixed
+number of steps forces a definite loss in logarithmic size along
+a path. A weighted sum over the forest then permits a variable set
+of shared primes and the deletions in \eqref{eq:cost}. Xin's separate
+length estimate \cite[(10.1)]{Xin} is compared with ours in
+Section~\ref{sec:applications}.
+
+The comparisons above distinguish the questions and the inputs.
+The proofs below start from elementary arithmetic and, exactly where
+indicated, \eqref{eq:B} or \eqref{eq:V}. No result about odd perfect
+numbers cited in this section is a hypothesis of the proofs.
+
+\section{A weighted cut in a product}\label{sec:weighted}
+
+We prove Theorem~\ref{thm:one}. The proof allows some rows to be
+completed before others are even started.
+
+\subsection{The integer gap}
+
+An exponent \(a\) at base \(q\) has an opening at \(q\) and a completion at
+\[
+ \lambda(q,a)=
+ \begin{cases} q & (a=1),\\ q^{a+1} & (a\ge2).\end{cases}
+\]
+When \(a=1\) perform the two operations at once. A cut assigns to
+each row one of the three states below, with the middle state allowed
+only for \(a\ge2\). It contributes positive integers \(A_i,F_i,M_i\)
+and a real number \(\ell_i\).
+\[
+\renewcommand{\arraystretch}{1.16}
+\begin{array}{l|cccc}
+\text{state}&A_i&F_i&M_i&\ell_i\\ \hline
+\text{unseen}&1&1&1&1/q\\
+\text{open}&q&q-1&q&1/q^{a+1}\\
+\text{complete}&s(q,a)&q^a&q^a&0
+\end{array}
+\]
+Put \(A=\prod_i A_i,\ F=h\prod_i F_i,\ H=\sum_i\log M_i\).
+The cut is proper if at least one row is incomplete.
+
+\begin{lemma}\label{lem:gap}
+At every proper cut,
+\[
+ 1\le |F-A|\le\max(A,F)\sum_i\ell_i,\qquad
+ \max(A,F)\le h\exp H .
+\]
+\end{lemma}
+\begin{proof}
+The \(F_i\) are at most \(M_i\). The quotient \(A/\exp H\) is
+the product of \(s(q,a)/q^a\) over completed rows, strictly less
+than the full product \(h\) since every missing factor exceeds one.
+If there are no open rows this already gives \(A<F\). Otherwise
+\(A\mid hN\prod_i q_i\) by \eqref{eq:balance}, so \(v_2(A)\le v_2(h)\).
+An open row gives \(v_2(F)>v_2(h)\). Thus \(A\ne F\) in both cases.
+
+The ratio \((A_i/F_i)/(s(q,a)/q^a)\) and its reciprocal are at least
+\(1-\ell_i\). For the unseen row use
+\(s(q,a)/q^a=(1-q^{-a-1})/(1-q^{-1})\).
+For the open row the ratio is \(1/(1-q^{-a-1})\).
+Multiplying gives
+\(\min(A/F,F/A)\ge\prod_i(1-\ell_i)\ge1-\sum_i\ell_i\),
+where the last inequality follows by induction. This proves the claim.
+\end{proof}
+
+The sign of \(F-A\) need not be specified. In particular the lemma
+makes no assumption of a one-sided approach to the target \(h\).
+
+\subsection{Processing several labels at a time}
+
+The remaining operations have labels \(x\) and weights \(v\).
+Use one opening label \(q\) with \(v=1\). For \(a\ge2\) use also
+a completion label \(q^{a+1}\) with \(v=(a-1)/(a+1)\). Every weight is
+at least \(1/3\). Each operation adds exactly \(v\log x\) to \(H\).
+Labels at different rows can agree. We count them with their indices.
+
+Write \(T=H+\log h+6\) and order all remaining operations by
+nondecreasing label, as \(x_1,\ldots,x_m\). A row contributes at
+most the reciprocal of its first remaining label to \(\sum_i\ell_i\).
+Hence at a proper cut
+\begin{equation}\label{eq:reciprocal}
+  1\le \exp(T-6)\sum_{j=1}^m x_j^{-1}.
+\end{equation}
+Some \(j\ge1\) has \(\log x_j\le T+j-1\), since otherwise the sum
+is at most \(\exp(-T)\sum_{j\ge1}2^{1-j}=2\exp(-T)\), contrary to
+\eqref{eq:reciprocal}. We can enlarge \(j\) through all ties.
+In the first \(j\) operations every \(\log x_i\le T+j-1\).
+
+\begin{lemma}\label{lem:block}
+Performing these \(j\) operations gives \(T_{\rm new}\le
+ T\prod_{i\le j}(1+v_i)\).
+\end{lemma}
+\begin{proof}
+Write \(V_1=\sum_{i\le j}v_i\). The terms of degree two in the product
+sum to
+\[
+ \frac12\sum_{i\le j}v_i\!\!\sum_{\substack{l\le j\\l\ne i}}v_l
+ \ \ge\ \frac{j-1}{6}V_1.
+\]
+Since \(T\ge6\), we have
+\(T_{\rm new}\le T+(T+j-1)V_1\le T\prod_{i\le j}(1+v_i)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+Begin with the rows outside \(D\) complete and all others unseen.
+The initial \(H\) is \(\sum_{i\notin D}a_i\log q_i\).
+Repeatedly apply Lemma~\ref{lem:block}. Each step removes at least
+one label, so the procedure ends at \(H=\log N\). A row in \(D\)
+contributes the factor
+\(2(1+(a-1)/(a+1))=4a/(a+1)\) for \(a\ge2\), and \(2\)
+for \(a=1\). This proves \eqref{eq:delete}, including \(D=\varnothing\).
+\end{proof}
+
+\paragraph{A formal example.}
+Descartes' example~\cite{BYU} is
+\(3^2\cdot7^2\cdot11^2\cdot13^2\cdot22021=198585576189\).
+The five row sums are \(13,57,133,183,22022\), whose product is
+twice this integer. The last base is divisible by \(19\) and exceeds
+\(19\). This is a genuine example of \eqref{eq:balance} with a
+composite base. The factor in \eqref{eq:delete} for all five rows is
+\(2(8/3)^4=8192/81\). We use prime factorizations in every application
+to \(\sigma(N)\).
+
+\section{Successive prime cuts}\label{sec:cuts}
+
+Throughout Sections~\ref{sec:cuts}--\ref{sec:saving}, assume
+\eqref{eq:B} and use the actual prime factorization of an odd
+multiperfect number. We order the operations of Section~\ref{sec:weighted}
+by their labels. In particular we can use the following fact.
+
+\begin{lemma}\label{lem:supply}
+Every prime dividing \(s(q,a)\) divides \(h\) or is a base of a row.
+It is at most the completion label \(\lambda(q,a)\).
+\end{lemma}
+\begin{proof}
+The first assertion follows from \eqref{eq:balance}. For \(a\ge2\)
+we have \(s(q,a)<q^{a+1}\). When \(a=1\), the sum \(q+1\) is even
+and at least four. Any prime divisor is at most \((q+1)/2\le q\).
+\end{proof}
+
+\subsection{Opening a prime}
+
+Consider the cut just before a prime base \(p\). Every label \(<p\)
+has been processed. Use the notation \(A,F,H\) of
+Lemma~\ref{lem:gap}, and put
+\[
+ S=\sum_{\substack{q\mid N\\q<p}}\log q,\qquad
+ M=\max(A,F),\qquad G=|F-A|,\qquad u=\log p.
+\]
+Throughout this part \(S\) is a real sum. Each remaining first label
+is at least \(p\), so
+\begin{equation}\label{eq:open1}
+ 1\le G\le kM/p,\qquad \log M\le H+\log h.
+\end{equation}
+Every prime divisor of a completed row sum divides \(h\) or is
+one of the earlier bases, by Lemma~\ref{lem:supply}. Each open row can also
+introduce the factors of \(q-1\) in \(F\). In particular
+\[
+ \rad(AF)\ \mid\
+ h\prod_{\substack{q\mid N\\q<p}}q
+   \prod_{q\ \mathrm{open}}(q-1),\qquad
+ \log\rad(AF)\le\log h+2S .
+\]
+
+\begin{lemma}\label{lem:open}
+Set
+\[
+ C_0=10^8(10+\log K+\log h+k),\qquad
+ T=C_0+(1+\eps)S+\eps H,\qquad \nu=10^{-6}.
+\]
+At a prime cut,
+\begin{equation}\label{eq:open2}
+ u\le H+\nu T,\qquad u\le2T.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first bound follows from \eqref{eq:open1} since
+\(\log h+\log k\le 10^{-8}T\). For the second, put
+\(g_0=\gcd(A,F)\). Divide \(G+\min(A,F)=M\) by \(g_0\).
+The new summands are positive and coprime. The radical in
+\eqref{eq:B} is at most \((G/g_0)\rad(AF)\).
+If \(M/g_0\le K\), then \(M\le KG\). In the other case,
+\(M\le g_0^{-\eps}(G\rad(AF))^{1+\eps}\).
+Thus in both cases
+\[
+ \log M\le\log K+(1+\eps)(\log G+\log h+2S).
+\]
+Insert \(\log G\le\log M+\log k-u\), then
+\(\log M\le H+\log h\). This gives
+\[
+ (1+\eps)u\le 2(1+\eps)S+\eps H+
+ \log K+(1+2\eps)\log h+(1+\eps)\log k\le2T.
+\]
+Here \(K\ge1\) and \(k\ge1\), since \(N=1\) is impossible.
+\end{proof}
+
+\subsection{Completing a row}
+
+A step starts just before \(p\) and ends just before the next prime
+base \(p'\). The last step ends when all rows are complete. Use a prime
+on a variable for the new cut, with \(S'\) at the final cut the sum
+over all bases. Let \(m\) be the number of completions in this step,
+including an immediate completion at \(p\) if \(a_p=1\). For a row
+completed in the step put
+\[
+ t_q=\log q,\qquad y=q^{a_q+1},\qquad v=\log y.
+\]
+In all cases \(q\le p\). The quantity \(y\) is defined by the power
+even when the completion label is just \(q\). Directly from the
+definitions,
+\begin{equation}\label{eq:increments}
+ S'=S+u,\qquad H'=H+u+\sum_{\mathrm{completions}}(v-2t_q).
+\end{equation}
+The summand is zero for an immediate completion.
+
+\begin{lemma}\label{lem:close}
+Every row completed during the step satisfies
+\begin{align}
+ v&\le 3.001T+t_q,\qquad v-2t_q\le(1+\nu)(T+u),\label{eq:vlimit}\\
+ v&\le 1.001T+t_q\qquad\text{if }q<p\text{ and }p\nmid s_q.
+ \label{eq:miss}
+\end{align}
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:B} to \(1+(q-1)s_q=y\). Each prime in \(s_q\) divides
+\(h\) or a row base at most \(p\) by Lemma~\ref{lem:supply} and the
+definition of a step. The radical of \(y\) is \(q\), already included.
+Consequently
+\[
+ v\le \log K+(1+\eps)(\log h+S+u+t_q).
+\]
+In the case of \eqref{eq:miss} omit \(u\), since all row bases needed
+apart from prime divisors of \(h\) are then strictly below \(p\).
+Now \(\log K+(1+\eps)(\log h+S)\le T\), \(t_q\le u\le2T\).
+These inequalities give all the assertions.
+\end{proof}
+
+At each of the \(k\) prime cuts define
+\[
+ x=u/T,\qquad r=H/T,\qquad D=2-x.
+\]
+At the final cut use \(x=0\), \(D=2\) and \(r=H/T\) as usual.
+The letter \(x\) denotes the normalized logarithm in the next two
+sections. We have \(T\ge10^9\), \(0\le x\le2\), and \(x\le r+\nu\).
+Equations \eqref{eq:increments}--\eqref{eq:vlimit} give
+\begin{align}
+ 1+x&\le T'/T\le1+x+\nu(1+m), \label{eq:ratio}\\
+ r'&\le\frac{r+x}{1+x}+(1+\nu)m .\label{eq:heightstep}
+\end{align}
+Indeed \(T'-T=(1+2\eps)u+\eps\sum(v-2t_q)\), with
+\(0\le v-2t_q\le3(1+\nu)T\). For the second inequality divide the
+upper bound for \(H'\) by \(T+u\).
+
+\section{Six successive steps}\label{sec:six}
+
+Call a step \emph{regular} when
+\begin{equation}\label{eq:regular}
+ m=1,\qquad x\ge1.984,\qquad r\le2.56.
+\end{equation}
+A middle step is a regular step with both neighbors regular.
+These definitions involve only the ordered prime cuts. The next
+lemma controls the row completed during a middle step.
+
+\begin{lemma}\label{lem:middle}
+In a middle step the unique completed row \(q^{a_q}\) has
+\(q<p\), \(a_q\ge2\), \(p\mid s_q\), and \(v\le3.355T\).
+\end{lemma}
+\begin{proof}
+Across a regular step, \(2.984\le T'/T\le3.000002\).
+With the next step regular also,
+\begin{equation}\label{eq:fast}
+ u'=\log p'\ge 1.984\cdot2.984T\ge5.920T.
+\end{equation}
+If \(q=p\) and \(a_q\ge2\), then
+\(v\ge3u\ge5.952T>3.001T+u\), impossible. If \(q=p\) and \(a_q=1\),
+then \(H'=H+u\le4.56T\), so \(u'\le H'+\nu T'<5.920T\).
+Thus \(q<p\). An earlier row with exponent one was already completed,
+so \(a_q\ge2\) and \(y\ge p\).
+
+Let the previous prime and scale be \(p_-,T_-\).
+Regularity and \eqref{eq:ratio} give
+\[
+ T_-\le0.336T,\qquad 0.66T\le\log p_-\le0.671T .
+\]
+If \(q<p_-\), then \(t_q\le S_-\le T_-\) and \(v\le3.337T\).
+If \(q=p_-\), the bound \(v\le3.001T+t_q\) implies \(a_q+1\le5\),
+since \(5t_q\ge3.30T\). In this case \(v\le5\cdot0.671T\).
+Finally \(p\nmid s_q\) would give \(v\le1.001T+0.671T<u\)
+by \eqref{eq:miss}, contrary to \(y\ge p\).
+\end{proof}
+
+\subsection{The signed gap and a divisibility constraint}
+
+Use the original integers \(A,F\) from the cut, without cancellation.
+Write \(g=F-A\), \(g'=F'-A'\). In a middle step, the opening at \(p\)
+and the completion at \(q\) give
+\begin{equation}\label{eq:exchange}
+ q(q-1) A'=A p(y-1),\qquad q(q-1) F'=F(p-1)y .
+\end{equation}
+By Lemma~\ref{lem:middle}, \(y=lp+1\) where
+\(l=(q-1)(s_q/p)\ge q-1\ge2\) is integral. Put
+\[
+ d=q(q-1)g'=gp y+Ap-Fy=gp(y-1)-F(y-p).
+\]
+In particular \(d\ne0\) since the next cut is proper. Applying
+\eqref{eq:open1} there and using \eqref{eq:increments}, we obtain
+\begin{align}
+ \log|d|
+ &\le 2t_q+\log k+\log h+H'-u'\notag\\
+ &\le H+u+v-u'+0.001T .\label{eq:d}
+\end{align}
+Here the two logarithms of \(q\) cancel exactly in the upper bound.
+By \eqref{eq:fast} and Lemma~\ref{lem:middle},
+\(2.56+3.355-5.920+0.001=-0.004\), so \(|d|<p/2\).
+If \(g\le0\) we would have \(d\le-F(y-p)\le-p\). Thus
+\begin{equation}\label{eq:positive}
+ g>0\quad\text{in every middle step}.
+\end{equation}
+
+\begin{lemma}\label{lem:carry}
+In a middle step followed by another middle step, \(g'\mid F'\).
+If also \(g\mid F\), then \(q=3\).
+\end{lemma}
+\begin{proof}
+By \eqref{eq:positive}, \(0<d<p/2\). Setting \(c=F-gp\), we have
+\(cy=Ap-d>0\) and \(p\mid c+d\), the latter since \(y\equiv1\bmod p\).
+Hence \(c\ge p-d>p/2\) and \(y<2A\). Also \(F+d\) is a multiple
+of \(p\). The positive integer \(n=(F+d)/p\) satisfies \(np\le2F\)
+since \(F\ge c>d\). It follows that
+\[
+ v\le2.561T,\qquad \log n\le0.58T,\qquad \log l\le0.58T.
+\]
+Indeed \(\log(2\max(A,F))\le H+\log(2h)\le2.561T\)
+and \(u\ge1.984T\). Using the improved \(v\) in \eqref{eq:d}
+now gives \(\log d\le1.21T\).
+
+Substituting \(y=lp+1\) into \(d=Ap-cy\) yields
+\(n+F(l-1)=gpl\). On replacing \(F\) by \(np-d\) we get
+\[
+  p\big(gl-n(l-1)\big)+(l-1)d-n=0.
+\]
+Both \(n\) and \((l-1)d\) are positive and less than \(p\), since
+\(0.58+1.21<1.984\). Their difference is divisible by \(p\).
+Consequently
+\begin{equation}\label{eq:carry}
+ n=(l-1)d,\qquad gl=(l-1)^2d,\qquad F=((l-1)p-1)d .
+\end{equation}
+In particular \(d\mid F\), so \(q(q-1)g'\mid q(q-1)F'\) by
+\eqref{eq:exchange}, giving \(g'\mid F'\).
+
+If \(g\mid F\), write \(F=ag\). The last two equalities in
+\eqref{eq:carry} give \(l((l-1)p-1)=a(l-1)^2\).
+Reducing modulo \(l-1\) gives \(l-1\mid1\), so \(l=2\).
+Since \(3\le q\le l+1\), this forces \(q=3\).
+\end{proof}
+
+\begin{proposition}\label{prop:six}
+Six consecutive regular steps are impossible.
+\end{proposition}
+\begin{proof}
+Of six such steps, numbers two through five are middle steps.
+Lemma~\ref{lem:carry} applies at numbers two, three and four.
+It gives \(g\mid F\) on entry to steps three and four, so both
+complete the row at three. A row has only one completion.
+\end{proof}
+
+This is the point of using successive cuts. The reduced fraction is
+useful for the \(abc\) inequality, but passing from a divisibility of the
+gap at one cut to a divisibility at the next uses the uncancelled
+identities \eqref{eq:exchange}.
+
+\section{Summing the loss}\label{sec:saving}
+
+A failed test of regularity need not lower the speed \(x\) at that
+step. A surplus of completions can make \(H/T\) large. We account
+for this effect with the function
+\[
+ z=(r-5/2)^+,\qquad y^+=\max(y,0).
+\]
+Let \(I\) be one for an irregular step and zero otherwise. As above
+\(D=2-x\), with \(D'=2\) if this is the last step.
+
+\begin{lemma}\label{lem:buffer}
+At every step,
+\begin{equation}\label{eq:buffer}
+ z'-z\le 1.2(m-1)-0.038I+3D+3D'+\nu(1+m).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If \(m\ge1\), insert \(r\le2.5+z\) into \eqref{eq:heightstep}.
+Since \(0\le x\le2\), this gives the nonnegative upper bound
+\[
+ z'\le\frac{z}{1+x}+\frac{D}{2(1+x)}+m-1+\nu m.
+\]
+If \(m\ge2\), increasing \(m-1\) to \(1.2(m-1)\) covers \(0.038I\).
+For \(m=1\) we are done if \(I=0\), and if \(x<1.984\) use
+\(2.5D>0.04\). In the remaining case \(r>2.56\), so \(z>0.06\)
+and \(zx/(1+x)\ge0.06\cdot1.984/2.984>0.038\).
+
+If \(m=0\) and \(r'>2.5\), then \eqref{eq:heightstep} implies
+\(r-r'\ge x(r'-1)\ge1.5x\). Thus \(z-z'\ge3-1.5D\),
+which suffices. Otherwise \(z'=0\). From \(r'\ge x'-\nu\)
+and \eqref{eq:heightstep} we obtain
+\[
+ r\ge(1+x)(2-D'-\nu)-x\ge4-D-3D'-3\nu.
+\]
+Consequently \(z\ge1.5-D-3D'-3\nu\), proving
+\eqref{eq:buffer} also in this case.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+Sum over the \(k\) steps. Initially \(z=0\) and finally \(z\ge0\).
+Every row completes once, so \(\sum m=k\).
+Disjoint blocks of six steps give
+\(\sum I\ge\lfloor k/6\rfloor\) by Proposition~\ref{prop:six}.
+Since \(\sum D'\le\sum D+2\), Lemma~\ref{lem:buffer} yields
+\begin{equation}\label{eq:sumloss}
+ 6\sum D\ge0.038(k/6-1)-6-2\nu k .
+\end{equation}
+Take \(R_0=2.999\). Using \(\log u\le u-1\) at
+\(u=T'/(R_0T)\), we obtain from \eqref{eq:ratio}
+\[
+ R_0\big(\log T'-\log T-\log R_0\big)
+ \le0.001-D+\nu(1+m).
+\]
+After summation the right side is at most
+\[
+ (0.001+2\nu)k-(0.038/6-2\nu)k/6+6.038/6
+ \le R_0(1-10^{-5}k).
+\]
+The initial scale is \(C_0\) and the final one is at least
+\(\eps\log N\). Exponentiating, using
+\(\exp(1)<3\) and \(\exp(10^{-5}k)\ge1+10^{-5}k\), gives
+\[
+ \eps\log N\le\frac{3C_0}{1+10^{-5}k}R_0^k .
+\]
+Finally \(h=\prod_{q\mid N}s_q/q^{a_q}\le 2^k\), so \(\log h\le k\).
+Thus \(3C_0\le 3\cdot10^8(10+\log K+2k)
+\le10^{15}(1+\log K)(1+10^{-5}k)\). This proves the stated
+constant.
+\end{proof}
+
+\section{Geometric sums under the numerical bound}\label{sec:pools}
+
+We turn to Theorem~\ref{thm:three}B. In this section and the next we
+assume only \eqref{eq:B}. There is no balance identity. The base \(x\)
+can be any integer at least two and the degree \(a\) is at least two.
+All terminating decimals in the proofs denote exact rationals.
+
+Fix \(S\), \(|S|=s\), and take a finite set of distinct values
+\(z=x^{a+1}\) satisfying \eqref{eq:cheap}, choosing one representation
+for each. Group them by the set
+\[
+ T=S\cap\supp s(x,a),\qquad h=|T|,\qquad
+ R=\prod_{p\in T}p,\qquad H=\log R.
+\]
+Here \(h\) is a cardinality. In particular \([s(x,a)]_{S^c}\)
+contains every factor of the sum outside \(T\), with multiplicity.
+
+\begin{lemma}\label{lem:rich}
+Write \(L=\log x\), \(f=s(x,a)\). Then
+\[
+ 0.499aL\le\log K+(1+\eps)H.
+\]
+Over all groups with \(H\le H_0\) together, there are at most
+\(\exp(2H_0)\) values. Their sum of \(a\log x\) is at most
+\(\exp(3H_0)\). If \(H>H_0\), then
+\begin{gather}
+ \log\rad f\le1.000001H,\qquad
+ \sum_{p\in T}v_p(f)\log p\ge aL-10^{-6}H,\label{eq:rich}\\
+ \begin{aligned}
+ L&\le1.00001H &\qquad &(a=2),\\
+ 20L&<11H &&(a=3),\\
+ 20L&<7H &&(a=4,5),\\
+ L&\le0.201H &&(a\ge6).
+ \end{aligned}\notag
+\end{gather}
+\end{lemma}
+\begin{proof}
+Applying \eqref{eq:B} to \(1+(x-1)f=x^{a+1}\) gives
+\begin{equation}\label{eq:baseabc}
+ (a-1-2\eps)L\le\log K+(1+\eps)\log\rad f .
+\end{equation}
+By \eqref{eq:cheap}, \(\log\rad f\le H+10^{-8}aL\).
+Subtract the last term with its coefficient from \eqref{eq:baseabc}
+and use \((a-1-2\eps)/a\ge1/2-\eps\).
+This gives the first assertion.
+
+If \(H\le H_0\), then \(aL\le3H_0\), \(L\le1.5H_0\) and
+\(a\le6H_0\), since \(\log2>1/2\). There are at most
+\(6H_0\exp(1.5H_0)\le\exp(2H_0)\) possible pairs in total, regardless
+of \(T\). Multiplying by \(3H_0\) gives the stated sum bound.
+Both numerical comparisons follow from \(H_0\ge10^6\) and
+\(\exp(u)\ge u^2/2\) for \(u\ge0\).
+
+If \(H>H_0\), then \(aL\le3H\), so
+\(\log[f]_{S^c}\le3\cdot10^{-8}H\).
+Use \(f\ge x^a\) to get \eqref{eq:rich}. For the remaining bounds
+divide \eqref{eq:baseabc} by \(H\), using
+\(\log K/H<10^{-6}\). The numerator bounding
+\((a-1-2\eps)L/H\) is at most \(10^{-6}+(1+\eps)1.000001\).
+\end{proof}
+
+We henceforth work in one group with \(H>H_0\), so \(h\ge1\).
+The bounds to follow are uniform in \(H\).
+
+\begin{lemma}\label{lem:high}
+All degrees \(a\ge6\) combined contribute at most one value in this group.
+\end{lemma}
+\begin{proof}
+Write \(x^{a+1}=Rd+1\) with \(d\ge1\), since \(R\mid s(x,a)\).
+By Lemma~\ref{lem:rich} and the original \(abc\) estimate,
+\[
+ H+\log d\le\log K+(1+\eps)(1.000001H+2\log x)
+ \le1.403H .
+\]
+Suppose two different values \(Rd+1=x^{a+1}\) and \(RD+1=y^{b+1}\)
+occur, with \(d<D\). Apply \eqref{eq:B} after division by the common
+gcd to
+\[
+ (D-d)+d y^{b+1}=D x^{a+1}.
+\]
+If the gcd is \(g\), the reduced radical is at most
+\((D-d)dDxy/g\), since the first summand loses a factor \(g\)
+and prime factors of the other two terms divide \(dDxy\).
+The two cases of \eqref{eq:B} therefore give
+\[
+ H+\log d+\log D
+ \le\log K+(1+\eps)\big(\log(D-d)+\log d+\log D+\log x+\log y\big).
+\]
+After subtraction and division by \(H\), this implies
+\[
+ 1\le10^{-6}+(1+\eps)(0.403+2\cdot0.201)+2\eps\cdot0.403<1.
+\]
+This proves the assertion. It need not distinguish two representations
+of the same power.
+\end{proof}
+
+\begin{lemma}\label{lem:moderate}
+Each of the degrees \(3,4,5\) contributes at most \(5(1.899)^h\)
+values in the group.
+\end{lemma}
+\begin{proof}
+For \(a=3\) let \(d=11\), and for \(a=4,5\) let \(d=7\).
+Take the \(j=\lfloor dh/20\rfloor+1\) largest primes in \(T\).
+We have \(1\le j\le h\). The logarithm of their product is at
+least \(jH/h>dH/20>\log x\) by averaging the largest logarithms.
+Modulo each selected prime the monic polynomial \(s(X,a)\) has at
+most \(a\) roots, by the factor theorem over a field. The vector of
+residues determines \(x\), since otherwise the product of those
+primes would divide a nonzero difference smaller in absolute value.
+Thus the count is at most \(a^j\le5(1.899)^h\), using
+\(\max(3^{11},5^7)\le1.899^{20}\).
+\end{proof}
+
+At degree two the upper bound for \(\log x\) can exceed \(H\).
+One cannot simply assert that the residue vector determines \(x\).
+Even a cost \(2^h\) per group would sum to \(3^s\), too large for
+the desired estimate. The needed saving comes from the multiplicities
+of the primes when \(\log x\) is large.
+
+\section{A binary packing bound for the quadratic rows}\label{sec:packing}
+
+Keep the set \(T\) and \(H>H_0\) from Section~\ref{sec:pools} and write
+\(f(x)=x^2+x+1\). All bases in the present group are roots of \(f\)
+modulo each \(p\in T\). Assign different bits to the at most two
+possible residues at each prime. Thus each base \(x\) has a binary
+word \(c(x)\) on \(T\).
+
+\subsection{Agreements and changes of bits}
+
+\begin{lemma}\label{lem:agreement}
+For \(x<y\) in the group, agreement at \(p\in T\) gives
+\[
+ v_p(y-x)\ge\min(v_p(f(x)),v_p(f(y))).
+\]
+Consequently, if a set \(X\) of bases admits common weights
+\(0\le w_p\le v_p(f(x))\log p\) for all \(x\in X\), the total weight
+of the agreements between \(x<y\) in \(X\) is at most \(\log y\).
+\end{lemma}
+\begin{proof}
+Agreement means \(p\mid y-x\). If the minimum is at least two,
+we have \(p\nmid 2x+1\). Indeed \(4f(x)=(2x+1)^2+3\) would otherwise
+imply \(p^2\mid3\). Thus \(p\nmid x+y+1\). The desired inequality
+follows from
+\(f(y)-f(x)=(y-x)(x+y+1)\). The case of minimum one was already
+settled by agreement. Summing the prime power contributions to
+\(y-x\) bounds the weight by \(\log(y-x)\le\log y\).
+\end{proof}
+
+\begin{lemma}\label{lem:pack}
+In the situation of Lemma~\ref{lem:agreement}, put
+\(W=\sum_{p\in T}w_p>0\). Suppose an integer \(d\ge2\) satisfies
+\[
+ d\log y<(d-2.04)W\qquad(y\in X).
+\]
+Then \( |X|\binom{h}{\lfloor h/d\rfloor}\le51\cdot 2^h\).
+\end{lemma}
+\begin{proof}
+Set \(r=\lfloor h/d\rfloor\). The mean weight of an \(r\)-subset is
+\(rW/h\le W/d\), since each coordinate occurs in the same proportion
+of subsets. Thus at least \(1-1/1.02=1/51\) of the subsets have weight
+at most \(1.02W/d\). This also holds when \(r=0\).
+
+For each \(x\) flip the bits of \(c(x)\) at any of these light subsets.
+Two different such subsets give different words at the same \(x\).
+A collision for \(x<y\) would give agreement of their original words
+outside the union of the two subsets, of weight at least
+\(W-2.04W/d>\log y\). Lemma~\ref{lem:agreement} excludes it. There
+are only \(2^h\) resulting words available.
+\end{proof}
+
+For \(d\ge2\) and \(\gamma>0\) with
+\(\gamma^d(d-1)^{d-1}\le d^d\) we will use
+\begin{equation}\label{eq:bin}
+ \gamma^h\le(d-1)(h+1)\binom{h}{\lfloor h/d\rfloor}.
+\end{equation}
+Indeed among the terms \(\binom hi(d-1)^{h-i}\) summing to \(d^h\),
+one maximum is at \(r=\lfloor h/d\rfloor\). The ratio of successive
+terms is \((h-i)/((i+1)(d-1))\), allowing ties. Thus
+\(d^h\le(h+1)\binom hr(d-1)^{h-r}\). Divide by
+\((d-1)^{h-h/d}\) and use \(h/d-r<1\). We take
+\[
+ (d,\gamma)=(45,1.11)\quad\text{or}\quad (25,1.1828).
+\]
+Indeed \(111^{45}\cdot44^{44}<100^{45}\cdot45^{45}\) and
+\(2957^{25}\cdot24^{24}<2500^{25}\cdot25^{25}\).
+
+For bases with \(\log x\le0.95001H\), put \(w_p=\log p\), so
+\(W=H\). The condition in Lemma~\ref{lem:pack} holds with \(d=45\).
+By \eqref{eq:bin} their number is bounded by
+\begin{equation}\label{eq:easy}
+ 51\cdot44(h+1)(2/1.11)^h\le10^6(1.899)^h ,
+\end{equation}
+using \(h+1\le100(1.01)^h\) and \(2.02/1.11<1.899\).
+
+\subsection{Extracting common weights}
+
+The larger bases each have substantial additional weight from prime
+powers. We need weights that work for many bases at once. The
+following finite counting lemma makes the cost of finding them
+explicit.
+
+\begin{lemma}\label{lem:word}
+Let \(X\) be a finite set indexing vectors \(u(x)\) of \(h\ge1\)
+nonnegative integers, each coordinate at most \(90h\). Suppose
+\(\sum_i u_i(x)\ge m+80h\) for every \(x\), with \(m\ge0\) integral.
+Then there are \(Y\subseteq X\) and nonnegative integers \(c_i\)
+with \(\sum_i c_i=m\), \(c_i\le u_i(y)\) for every \(y\in Y\), and
+\[
+ |X|\le90h(80/79)^m|Y|.
+\]
+\end{lemma}
+\begin{proof}
+Induct on \(m\). For \(m=0\) take \(Y=X\) and all \(c_i=0\).
+For \(m>0\), if some coordinate \(i\) reaches some level
+\(1\le j\le m\) on at least a fraction \((79/80)^j\) of \(X\),
+restrict to those vectors and subtract \(j\) from that coordinate.
+Apply induction at \(m-j\) and restore \(j\) to \(c_i\).
+The factors \((80/79)^j\) and \((80/79)^{m-j}\) multiply, with the
+factor \(90h\) incurred only in the terminal step. This argument
+includes \(X=\varnothing\).
+
+Otherwise, for each coordinate,
+\[
+ \sum_{x\in X}\min(u_i(x),m)
+   =\sum_{j=1}^m\#\{x:u_i(x)\ge j\}\le79|X|,
+\]
+by summing a geometric progression. The total excess lost by truncation
+is at least \(h|X|\), whereas a pair \((x,i)\) loses at most \(90h\),
+and only if \(u_i(x)\ge m\). Hence some coordinate reaches \(m\)
+on at least \(|X|/(90h)\) vectors. Use those vectors for \(Y\) and
+put all \(m\) units in that coordinate.
+\end{proof}
+
+Now take the group \(X\) with \(\log x>0.95001H\). Equation
+\eqref{eq:rich} gives
+\[
+ \sum_{p\in T}v_p(f(x))\log p\ge2\log x-10^{-6}H\ge1.9H.
+\]
+Subtract \(\log p\) in each coordinate, divide by \(H/(100h)\)
+and round down. The sum of the integers is at least \(90h-h=89h\).
+Decrease entries as needed to obtain sum exactly \(89h\), which
+also bounds each entry. Apply Lemma~\ref{lem:word} with \(m=9h\).
+For the resulting \(Y\) take
+\[
+ w_p=\log p+\frac{c_pH}{100h},\qquad W=1.09H .
+\]
+The construction gives \(w_p\le v_p(f(y))\log p\) for every \(y\in Y\).
+Lemma~\ref{lem:rich} gives \(\log y\le1.00001H\).
+Since \(25\cdot1.00001<(25-2.04)1.09\), Lemma~\ref{lem:pack} and
+\eqref{eq:bin} now give
+\begin{align*}
+ |X|&\le90h(80/79)^{9h}|Y|\\
+ &\le90\cdot51\cdot24\,h(h+1)
+       \left((80/79)^9\cdot 2/1.1828\right)^h\\
+ &\le10^{12}(1.899)^h .
+\end{align*}
+Here \(h+1\le1000(1.001)^h\) and
+\(1.001^2(80/79)^9\cdot 2/1.1828<1.899\), by rational arithmetic and
+the binomial theorem.
+
+\begin{proof}[Proof of Theorem~\ref{thm:three}B]
+For each \(T\) with \(H>H_0\), Lemmas~\ref{lem:high}
+and~\ref{lem:moderate}, \eqref{eq:easy} and the last estimate give
+at most \(10^{13}(1.899)^{|T|}\) values. Summing over subsets of \(S\)
+gives at most \(10^{13}(2.899)^s\) values in these groups.
+Together with Lemma~\ref{lem:rich} the bound is
+\begin{equation}\label{eq:precise}
+ \exp(2H_0)+10^{13}(2.899)^s\le\exp(3H_0)+2.9^s.
+\end{equation}
+Indeed for \(s\ge150000\),
+\((2.9/2.899)^{3000}\ge1+3000/2899>2\) and \(2^{50}>10^{13}\).
+For \(s<150000\), \(13\log10+s\log 2.899<H_0\) and
+\(\exp(2H_0)+\exp(H_0)\le\exp(3H_0)\).
+The argument bounds every finite subset of the set of values, hence
+also proves finiteness and the same bound for the whole set.
+\end{proof}
+
+\section{A joint count with two sets of primes}\label{sec:joint}
+
+In this section assume only \eqref{eq:V}. We prove part V of
+Theorem~\ref{thm:three}. Write
+\[
+ \mathcal P(z)=\supp(z(z-1)),\qquad L(z)=\log z\qquad(z\ge2).
+\]
+A prime is counted once in \(\mathcal P(z)\).
+For a set \(A\) of primes the weight of the contacts of \(z\) in
+\(A\) is \(W(\mathcal P(z)\cap A)\le2L(z)\).
+
+\begin{lemma}\label{lem:grid}
+Choose \(\delta,\lambda>0\), an integer \(j>16/(\delta\lambda)\) and
+a rational \(0<\eta<\delta/2\). Take \(P,C\) for \(j,\eta\) in
+\eqref{eq:V}. Suppose \(Y\) is a finite set of integers at least two
+and \(A\) is a set of primes such that
+\[
+ W(\mathcal P(z)\setminus A)\le(1-\delta)L(z),\qquad
+ L(z)\ge\lambda W(A)/4\qquad(z\in Y).
+\]
+Then \(|Y|\le\exp(4C/\delta)+\deg P\), where degree means total degree.
+\end{lemma}
+\begin{proof}
+For any tuple from \(Y^j\), put \(T=\sum_i L(z_i)\).
+The union of its contacts has weight at most
+\[
+ W(A)+(1-\delta)T\le \frac4{\lambda j}T+(1-\delta)T
+ \le (1-3\delta/4)T .
+\]
+Off the zero set of \(P\), \eqref{eq:V} gives \(\delta T/4\le C\).
+Consequently all tuples formed from the set
+\(Y'=\{z\in Y:L(z)>4C/\delta\}\) lie on \(P=0\).
+A nonzero polynomial of total degree \(e\) cannot vanish on a full
+Cartesian power of a set with more than \(e\) elements. Indeed fixing
+all but the last coordinate would force every coefficient in that
+variable to vanish on the smaller grid, and induction on the number
+of variables gives a contradiction. Thus \(|Y'|\le\deg P\).
+The omitted integers number at most \(\exp(4C/\delta)\).
+\end{proof}
+
+The argument uses repeated entries on the grid. It also uses a
+single lower cutoff even when the largest height in \(Y\) is
+arbitrarily large compared with the smallest.
+
+\begin{proof}[Proof of Theorem~\ref{thm:three}V]
+Fix \(\delta,\tau>0\) and \(b>1\). Set
+\(\rho=1-1/b\), \(\lambda=\min(\rho/2,\tau)\) and fix \(j,\eta,P,C\)
+as in Lemma~\ref{lem:grid}. Start with any finite set \(X\) of
+integers satisfying \eqref{eq:window}. If some \(p\in S\) belongs to
+\(\mathcal P(z)\) for fewer than \(\rho|X|\) of these integers,
+delete that prime from \(S\) and delete those integers from \(X\).
+The survivors still satisfy both conditions in \eqref{eq:window}
+and their number is at least \(|X|/b\). This works whether or not
+\(p\in R\). At most the original \(s\) deletions are possible.
+It remains to give an absolute bound in terms of \(\delta,\tau,b\)
+for the final set.
+
+Use \(S,X\) for the remaining sets. The sum over \(z\in X\) of
+\(W(\mathcal P(z)\cap S)\) is at least \(\rho W(S)|X|\).
+Define \(Y=\{z\in X:L(z)\ge\rho W(S)/4\}\).
+For \(z\notin Y\) the summand is at most \(\rho W(S)/2\), while
+for \(z\in Y\) it is at most \(W(S)\). Thus
+\(|Y|\ge\rho|X|/2\), including the case \(W(S)=0\) when \(Y=X\).
+For \(z\in Y\) we have \(L(z)\ge\lambda W(S)/2\) and
+\(L(z)\ge\lambda W(R)\). Adding these bounds gives
+\(L(z)\ge\lambda W(S\cup R)/4\).
+Apply Lemma~\ref{lem:grid} with \(A=S\cup R\).
+Undoing the cardinality losses proves the assertion with
+\[
+ A_{\delta,\tau,b}=\frac{2}{\rho}
+ \left(\exp(4C/\delta)+\deg P\right).
+\]
+As before, a bound on every finite subset suffices.
+\end{proof}
+
+\begin{corollary}\label{cor:rows}
+Assume \eqref{eq:V} and fix \(\delta,\tau>0,\ b>1\).
+There are at most \(A_{\delta,\tau,b}b^{|S|}\) pairs \((x,a)\)
+with \(x\) prime, \(a\ge1\) integral,
+\begin{equation}\label{eq:leak}
+ \log\rad [s(x,a)]_{(S\cup R)^c}
+ \le\big((1-\delta)(a+1)-2\big)\log x,\qquad
+ \tau W(R)\le (a+1)\log x.
+\end{equation}
+In particular for \(R=\varnothing\), \(\delta=1/3\), all pairs of
+degree at least two with \(s(x,a)\) supported on \(S\) are included.
+\end{corollary}
+\begin{proof}
+For \(z=x^{a+1}\) we have \(z-1=(x-1)s(x,a)\).
+The radical outside \(S\cup R\) of \(z(z-1)\) costs at most the
+left side of \eqref{eq:leak} plus \(2\log x\) in logarithm.
+Now apply Theorem~\ref{thm:three}V and unique factorization.
+\end{proof}
+
+\section{Component indices and divisors of lengths}\label{sec:applications}
+
+In this section all the following bounds have two separate versions.
+Use exactly one of the two functions
+\begin{equation}\label{eq:prices}
+ T_{\B}(s)=\exp(3H_0)+2.9^s,\qquad
+ T_{\V}(s)=A_b b^s\quad(b>1).
+\end{equation}
+The first requires \eqref{eq:B} alone. The second requires
+\eqref{eq:V} alone, with \(A_b>0\) as in Theorem~\ref{thm:three}V
+for \(\delta=1/3,\ \tau=1\). Write \(T\) for the chosen function.
+Both are increasing. For any set of \(s\) primes, there are at most
+\(T(s)\) pairs \((x,a)\) with \(x\) prime, \(a\ge2\), and
+\(s(x,a)\) supported on that set. This follows from
+Theorem~\ref{thm:three} by taking zero residual logarithm, using
+Corollary~\ref{cor:rows} in the second case.
+
+\subsection{All lengths at once}
+
+For a positive integer \(n\) and a prime \(x\mid n\) let
+\[
+ \mathcal D_x(n)=\{d\ge3:d\mid v_x(n)+1\}.
+\]
+If \(d\mid v_x(n)+1\), grouping the terms into successive blocks of
+length \(d\) proves \(s(x,d-1)\mid s(x,v_x(n))\).
+Each \(d\in\mathcal D_x(n)\) therefore gives a distinct pair in the
+count for \(\supp\sigma(n)\). We get
+\begin{equation}\label{eq:alllength}
+ \#\{x:x^2\mid n,\ x\text{ prime}\}\le
+ \sum_{x\mid n}|\mathcal D_x(n)|\le T(\omega(\sigma(n))).
+\end{equation}
+Here and below the sum over \(x\mid n\) is over primes. No perfection
+assumption occurs in \eqref{eq:alllength}.
+
+For an odd perfect \(N\), the sum \(s_x\) is even precisely when
+\(a_x\) is odd. As \(v_2(2N)=1\), there is exactly one such prime
+\(p\), which we call special. Every other exponent is positive
+and even. This is the only part of Euler's parity description needed
+below. For any \(q\mid N\), put \(n=N/q^{a_q}\). Then
+\begin{equation}\label{eq:indexeq}
+ \sigma(n)=q^{a_q}i_q,\qquad i_qs_q=2n,\qquad
+ q\nmid i_q,\qquad \omega(\sigma(n))=1+\omega(i_q).
+\end{equation}
+The third assertion follows from the second since \(q\) is odd and
+\(q\nmid n\). Applying \eqref{eq:alllength} gives
+\begin{equation}\label{eq:indexlength}
+ k-2\le\sum_{\substack{x\mid N\\ x\ne q}}|\mathcal D_x(N)|
+     \le T(1+\omega(i_q)).
+\end{equation}
+If all exponents other than the one at \(q\) are at least two, replace
+\(k-2\) by \(k-1\). In particular this holds when \(q=p\), including
+the case \(\alpha=1\). This proves the assertions of
+Corollary~\ref{cor:intro} concerning \(k\).
+
+For a numerical size bound use the unconditional consequence
+\begin{equation}\label{eq:basic}
+ U\le 7\cdot4^k,\qquad
+ k\le M\quad\Longrightarrow\quad N\le\mathcal H(M):=\exp(7\cdot4^M)
+\end{equation}
+of Theorem~\ref{thm:one}. Thus \(\omega(i_p)\le s\) implies
+\(N\le\mathcal H(1+T(1+s))\). In the B version this bounds \(N\)
+explicitly for every \(s\), including all choices of the index primes.
+No test of the point in any of the five polynomial families
+of~\cite{GourC} is needed.
+
+\subsection{A varying set of odd length primes}
+
+Let \(R\) be any finite set of odd primes. We do not require its
+members to divide \(N\). With \(m_x=a_x+1\), put
+\begin{align*}
+ \mathcal D_x(R)&=\{d\in\mathcal D_x(N):\supp d\subseteq R\},\\
+ \mathcal E_R&=\{y:y\mid N,\ \exists r\in R,\ r\mid y-1,\ r\nmid m_y\},\\
+ P_R&=|R|+|\mathcal E_R|+\sum_{r\in R}v_r(N),\\
+ M_R&=\#\{x:x\mid N,\ r\nmid m_x\text{ for every }r\in R\}.
+\end{align*}
+The letters \(x,y\) range over primes. In \(\mathcal E_R\) each prime
+is counted only once, even if several \(r\) qualify.
+
+\begin{proposition}\label{prop:volume}
+With either choice in \eqref{eq:prices},
+\begin{equation}\label{eq:volume}
+ k-M_R\le\sum_{x\mid N}|\mathcal D_x(R)|\le T(P_R).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+If \(r\in R\) divides \(m_x\), then \(r\in\mathcal D_x(R)\). This gives
+the lower bound. For each \(r\in R\), the set
+\[
+ F_r=\{y:y\mid N,\ r\mid y-1,\ r\mid m_y\}
+\]
+has at most \(v_r(N)\) members. Indeed the \(m_y\) summands of
+\(s_y\) are all \(1\bmod r\), so each such \(y\) contributes at least
+one \(r\) to \(2N\), and \(r\) is odd.
+
+Fix \(d\in\mathcal D_x(R)\) and a prime \(y\mid s(x,d-1)\).
+This sum is odd since \(d\) and \(x\) are odd, and divides \(s_x\).
+Thus \(y\mid N\), \(y\nmid x\), and \(x^d\equiv1\bmod y\).
+If \(x\equiv1\bmod y\), then \(y\mid d\), so \(y\in R\).
+Otherwise a prime \(r\) dividing the order of \(x\bmod y\)
+divides both \(d\) and \(y-1\), by the order theorem for the group of
+units modulo \(y\). Hence \(r\in R\) and either \(y\in\mathcal E_R\)
+or \(y\in F_r\). This accounts for every prime of \(s(x,d-1)\)
+in a common set
+\(R\cup\mathcal E_R\cup\bigcup_{r\in R}F_r\) of size at most \(P_R\).
+Apply the pair count to \((x,d-1)\).
+\end{proof}
+
+For comparison, Xin~\cite[Section 10.2, (10.1)]{Xin} considers the
+primes \(y\mid N\) with \(r\mid y-1\) for some \(r\in R\), say
+\(A_R\). For nonempty \(R\) the estimate there has an exponential
+term \(|R|\exp(C_0\max(R)(1+|A_R|))\), with an absolute constant
+\(C_0\), in addition to \(1+M_R\). The conditional estimate
+\eqref{eq:volume} counts all the selected divisors, including
+composite ones, at a cost independent of the size of the largest
+selected prime. Its parameter \(P_R\) can overestimate \(|A_R|\)
+when some \(v_r(N)\) is large.
+
+\begin{corollary}\label{cor:covered}
+Fix \(D\ge0\), \(\eta,\theta>0\). Under \eqref{eq:V} only finitely many
+odd perfect \(N\) admit a set \(R\) as above with
+\[
+ k-M_R\ge\eta k^\theta,\qquad P_R\le D\log k .
+\]
+Under \eqref{eq:B} the same holds for \(D\log 2.9<\theta\).
+\end{corollary}
+\begin{proof}
+In the V case choose \(b>1\) so \(D\log b<\theta\). In the B case
+use \(b=2.9,\ A=\exp(3H_0)+1\), and otherwise \(A=A_b\).
+Equation \eqref{eq:volume} gives
+\(\eta k^\theta\le A k^{D\log b}\).
+Thus \(k\le(A/\eta)^{1/(\theta-D\log b)}\), and \eqref{eq:basic}
+applies.
+\end{proof}
+
+For a single odd prime \(r\) put \(t_r=M_{\{r\}}\). The inclusion
+\(\mathcal E_{\{r\}}\subseteq\{y:y\mid N,\ r\nmid m_y\}\)
+gives
+\begin{equation}\label{eq:single}
+ k\le t_r+T(1+t_r+v_r(N)).
+\end{equation}
+This has no term depending on the numerical value of \(r\).
+In contrast, a fixed common divisor of all ordinary lengths has a
+known unconditional divisibility effect~\cite{YK}.
+
+\begin{corollary}\label{cor:logbudget}
+Let \(s\ge0\) be an integer. Suppose that either \(\omega(i_q)\le s\)
+for some prime \(q\mid N\), or \(t_r+v_r(N)\le s\) for some odd
+prime \(r\). Then \(k\le 2+s+T(1+s)\). For fixed \(D\ge0\), if
+\(s\le D\log k\), there are only finitely many such odd perfect
+numbers under \eqref{eq:V}, and likewise under \eqref{eq:B} if
+\(D\log 2.9<1\).
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:indexlength} and \eqref{eq:single}. Since
+\(b^s\ge1+(b-1)s\), the upper bound for \(k\) is at most \(F b^s\),
+where
+\[
+ \begin{array}{ll}
+ b=2.9,\quad F=2+1/1.9+2.9+\exp(3H_0)&\text{under B},\\
+ b>1,\quad F=2+1/(b-1)+A_b b &\text{under V}.
+ \end{array}
+\]
+Take \(D\log b<1\). Then \(N\le\mathcal H(F^{1/(1-D\log b)})\)
+by \eqref{eq:basic}.
+\end{proof}
+
+\section{Deleting primes from a component index}\label{sec:index}
+
+A count of the primes of an index allows most of the index to be
+concentrated on a few primes. We next control what remains upon
+discarding \emph{any} of them. Fix an odd perfect number \(N\), a prime
+\(q\mid N\), and a prime set \(S\) of cardinality \(s\). Write
+\[
+ I_q(S)=[i_q]_{S^c},\quad
+ \mathcal T=\supp i_q\setminus S,\quad
+ m=|\mathcal T|,\quad W=W(\mathcal T)=W_q(S).
+\]
+The set \(\mathcal T\) may contain 2. In particular
+\(\mathcal T\) need not be a set of rows. We will keep track of this
+prime separately.
+
+\subsection{Retaining multiplicities}
+
+Two choices of parameters will be used in this section. In the V row,
+fix any \(b>1\). The constants \(A,J>0\) depend only on \(b\) and
+the stated input. The letter \(J\) here denotes a constant, separate
+from the function \(J(S)\) in \eqref{eq:cost}.
+\begin{equation}\label{eq:table}
+\renewcommand{\arraystretch}{1.18}
+\begin{array}{c|ccccc}
+\text{input}&D(j)&E&c& d+fW & h(s)\\ \hline
+\B &10^{13}\cdot 2.899^j&\exp(3H_0)&10^8&2H_0+20W&2^{s+1}\\
+\V &A b^j&0&3&6W&\lceil J b^{s+1}\rceil
+\end{array}
+\end{equation}
+Use \(d=2H_0,\ f=20\) in the first row and \(d=0,\ f=6\)
+in the second. Define
+\[
+ L_D(s)=4^{\,2+D(s+1)} .
+\]
+
+\begin{proposition}\label{prop:spread}
+With either row of \eqref{eq:table} under its indicated input,
+\begin{equation}\label{eq:spread}
+ U\le (7+E+c\log I_q(S))\,L_D(s).
+\end{equation}
+In particular if \(U\ge2(7+E)L_D(s)\), then
+\(I_q(S)\ge N^{1/(2cL_D(s))}\).
+\end{proposition}
+\begin{proof}
+Write \(S'=S\cup\{q\}\). By \eqref{eq:indexeq}, with multiplicities,
+\begin{equation}\label{eq:flow}
+ \sum_{\substack{x\mid N\\x\ne q}}\log[s_x]_{(S')^c}
+     =\log I_q(S).
+\end{equation}
+Set aside \(q\) and the special prime, which may coincide.
+For the remaining rows \(a_x\ge2\). We claim that we can set aside
+at most \(D(s+1)\) further rows, leaving total height at most
+\(E+c\log I_q(S)\).
+
+For B use \eqref{eq:cheap} with \(S'\). Among the rows satisfying
+it, set aside only those with \(W(S'\cap\supp s_x)>H_0\).
+They number at most \(D(s+1)\) by the proof of \eqref{eq:precise}.
+Distinct primes \(x\) give distinct powers \(x^{a_x+1}\). Lemma~\ref{lem:rich}
+bounds the sum of the remaining heights satisfying \eqref{eq:cheap}
+by \(E\), without a factor depending on \(s\).
+The other rows have \(w_x\le10^8\log[s_x]_{(S')^c}\).
+
+For V set aside the rows with
+\(3\log[s_x]_{(S')^c}\le w_x\). Since
+\(a/3\le (8/9)(a+1)-2\) for \(a\ge2\),
+Corollary~\ref{cor:rows} with \(S'\), empty second set and
+\(\delta=1/9\) gives the required cardinality for some \(A\).
+The remaining rows cost at most three times their terms
+in \eqref{eq:flow}.
+
+This proves the claim in each case. Use precisely the set-aside rows
+as the set of indices in the product of \eqref{eq:delete}.
+Their number is at most \(2+D(s+1)\) and each factor is at most four.
+This gives \eqref{eq:spread}. The final assertion follows by
+subtracting the constant term and exponentiating.
+\end{proof}
+
+\begin{corollary}\label{cor:peel}
+Let \(0\le\beta<1,\ C\ge0\). Under V only finitely many odd perfect
+\(N\) admit any \(q,S\) with
+\[
+ s\le C\log\log U,\qquad \log I_q(S)\le U^\beta .
+\]
+Under B this is true if \(C\log 2.899<1\).
+\end{corollary}
+\begin{proof}
+Write \(D(j)=A b^j\) with the appropriate \(A,b\) from \eqref{eq:table}.
+In the V case choose \(b\) close enough to one that \(C\log b<1\).
+Since \(N\ge3\), \(U>1\).
+Taking logarithms in \eqref{eq:spread} gives
+\[
+ (1-\beta)\log U\le B_0 b^s,\qquad
+ B_0=\log(7+E+c)+(2+Ab)\log4 .
+\]
+Now \(b^s\le(\log U)^{C\log b}\), so
+\[
+ N\le\exp\left(\exp\left((B_0/(1-\beta))^{1/(1-C\log b)}\right)\right).
+\]
+The use of \(2.899\) in the effective case comes from separating
+the total height of the small groups before applying deletion.
+\end{proof}
+
+\subsection{Bounding the loss when multiplicities are discarded}
+
+Extend \(a_x=v_x(N)\), \(w_x=a_x\log x\) to all primes, so \(w_2=0\).
+Keep \(S'=S\cup\{q\}\). For \(t\ge0\) let
+\(\mathcal T(t)=\{x\in\mathcal T:w_x>t\}\).
+Each member divides \(N\) and differs from \(q\), since
+\(w_2=0,\ q\nmid i_q\) and \(i_q\mid2N\). For every \(x\in\mathcal T(t)\),
+\begin{equation}\label{eq:lightcost}
+ \log x\le W,\qquad \log\rad [s_x]_{(S')^c}\le W.
+\end{equation}
+The second assertion follows since \(s_x\mid q^{a_q}i_q\)
+by \eqref{eq:indexeq}. Also
+\begin{equation}\label{eq:remaining}
+ \log I_q(S\cup\mathcal T(t))\le1+mt.
+\end{equation}
+Indeed \(v_x(i_q)\le a_x\) at odd \(x\) and \(v_2(i_q)\le1\).
+This last prime costs at most \(\log2<1\).
+
+\begin{lemma}\label{lem:highpass}
+In \eqref{eq:table} we may take \(h(s)\) as a uniform upper bound for
+\(|\mathcal T(d+fW)|\).
+\end{lemma}
+\begin{proof}
+For V, \(w_x>6W\) gives
+\(W\le ((a_x+1)/2-2)\log x\), because
+\(3\log x\le3W\). Apply \eqref{eq:lightcost} and
+Corollary~\ref{cor:rows} for \(S'\), with \(\delta=1/2\)
+and empty second set.
+
+For B let \(w_x>2H_0+20W\). Associate to \(x\) the set
+\(T=S'\cap\supp s_x\), with \(R=\prod_{p\in T}p\), \(H=\log R\).
+We show that each choice of \(T\) gives at most one such \(x\).
+With \(L=\log x\le W\), use \eqref{eq:B} and \eqref{eq:lightcost}
+to get
+\[
+ w_x+L\le\log K+(1+\eps)(H+W+2L)
+       \le\log K+(1+\eps)(H+3W).
+\]
+It follows that \(H>H_0+16W\), since \(\log K\le10^{-6}H_0\).
+Thus \(L\le0.201H\), and writing \(x^{a_x+1}=Ru+1\) gives
+\[
+ \log u\le \log K+\eps H+3(1+\eps)W\le0.403H.
+\]
+The comparison of two values in Lemma~\ref{lem:high} uses only these
+bounds and \(H>H_0\). It gives a unique power, hence a unique prime
+base for each \(T\). There are at most \(2^{s+1}\) subsets of \(S'\).
+\end{proof}
+
+\begin{lemma}\label{lem:cardprice}
+We have \(m\log(2+W)\le4(2+W)\). Moreover, for \(U>0\) and \(A>0\),
+\begin{equation}\label{eq:convert}
+ U\log(2+W)\le A(2+W)^2,\quad U\ge(2A)^2
+ \quad\Longrightarrow\quad U\log U\le4A(2+W)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put \(z=2+W\). At most \(\sqrt z\) distinct positive integers are
+at most \(\sqrt z\), and \(\sqrt z\log z\le2z\) since
+\(\log\sqrt z\le\sqrt z\). The remaining primes each contribute
+at least \((\log z)/2\) to \(W\), giving the first bound. For the
+second, \(U\le2Az^2\) since \(\log z>1/2\).
+As \(2A\le\sqrt U\), this gives \(\log U\le4\log z\).
+\end{proof}
+
+\begin{proposition}\label{prop:radical}
+With the parameters of \eqref{eq:table}, put
+\[
+ A_s=(7+E+c+4c(d+f))L_D(s+h(s)).
+\]
+For either indicated input,
+\[
+ U\log(2+W)\le A_s(2+W)^2.
+\]
+If \(U\ge(2A_s)^2\), then \(U\log U\le4A_s(2+W)^2\).
+\end{proposition}
+\begin{proof}
+Apply \eqref{eq:spread} with the enlarged set \(S\cup\mathcal T(d+fW)\).
+By Lemma~\ref{lem:highpass} and \eqref{eq:remaining},
+\[
+ U\le \big(7+E+c(1+m(d+fW))\big)L_D(s+h(s)).
+\]
+Multiply by \(\log(2+W)\) and use
+\(d+fW\le(d+f)(2+W)\), \(\log(2+W)\le(2+W)^2\)
+and Lemma~\ref{lem:cardprice}. Apply \eqref{eq:convert} for the
+last assertion.
+\end{proof}
+
+\subsection{A second cutoff independent of the deletion cost}
+
+Assume \eqref{eq:V} throughout this subsection.
+If we let the coefficient 6 in the V row of \eqref{eq:table}
+tend to zero and pay for every new deletion, the factor \(L_D\)
+could absorb the entire gain. We instead enlarge the deletion set
+only once, keeping the cutoff \(6W\).
+
+\begin{lemma}\label{lem:layers}
+Fix \(b>1\). For every \(\tau>0\) there is \(F_{\tau,b}>0\)
+such that
+\begin{equation}\label{eq:taubound}
+ |\mathcal T(\tau W)|\le1+F_{\tau,b} b^{s+1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Discard the special prime if present. All remaining \(x\)
+in this set have \(a_x\ge2\) and
+\(\supp s_x\subseteq S'\cup\mathcal T\).
+They satisfy \((a_x+1)\log x\ge\tau W(\mathcal T)\).
+Apply Corollary~\ref{cor:rows} with \(\delta=1/3\), first set \(S'\)
+and second set \(\mathcal T\). Its bound has no cardinality term
+for the second set.
+\end{proof}
+
+\begin{proof}[Completion of Corollary~\ref{cor:intro}]
+For \eqref{eq:diverge} fix a bound \(s_0\) for \(s\).
+For any \(\tau>0\), divide \(\mathcal T\setminus\mathcal T(6W)\)
+according as \(w_x\le\tau W\) or \(w_x>\tau W\).
+In the first group each odd prime contributes at most \(\tau W\)
+to the remaining logarithm of the index, in the second at most \(6W\).
+Allowing one unit in each group for 2, we obtain
+\[
+ \log I_q(S\cup\mathcal T(6W))
+ \le 2+m\tau W+6W(1+F_{\tau,b}b^{s_0+1}).
+\]
+By \eqref{eq:spread} and Lemma~\ref{lem:highpass},
+\[
+ U\le\big(13+3m\tau W+18W(1+F_{\tau,b}b^{s_0+1})\big)
+             L_D(s_0+h(s_0)).
+\]
+Fix \(b=2\). The last factor is independent of \(\tau\).
+Given any \(\lambda>0\), choose \(\tau\) small enough that the
+coefficient of \(mW\) is at most \(\lambda\), and only then absorb
+the other terms into \(A(2+W)\), for \(A=A(s_0,\lambda)>0\).
+This proves
+\begin{equation}\label{eq:arbitrary}
+ U\le A(2+W)+\lambda mW .
+\end{equation}
+
+Take \(\lambda=\varepsilon/128\). If \(U\le2A(2+W)\) and \(U\ge8A\)
+then \(U\le4AW\). Using \(\log U\le2\sqrt U\) gives
+\(U\log U\le\varepsilon W^2\) when
+\(\sqrt U\ge32A^2/\varepsilon\). Otherwise, for \(U\ge8A\),
+we have \(U\le2\lambda mW\). If \(W<2\), Lemma~\ref{lem:cardprice}
+gives \(m\le32\), impossible for \(U\ge2\varepsilon\).
+For \(W\ge2\) the same lemma gives
+\[
+ U\log(2+W)\le8\lambda(2+W)^2.
+\]
+When \(U\ge(16\lambda)^2\), \eqref{eq:convert} gives
+\(U\log U\le32\lambda(2+W)^2\le128\lambda W^2\).
+All thresholds are uniform in \(q,S\) for the stated \(s_0\).
+\end{proof}
+
+\section{Paths of square divisibilities}\label{sec:chains}
+
+We now prepare for Theorem~\ref{thm:four}. We need a result about
+integers that are not assumed to be prime. Put
+\(F(x)=x^2+x+1\). A step from \(x\) to \(y\) will be called slow
+at tolerance \(\kappa\) if
+\begin{equation}\label{eq:slow}
+ 2\le y<x,\qquad y^2\mid F(x),\qquad
+ (1-\kappa)\log x\le\log y.
+\end{equation}
+
+\begin{proposition}[Assuming V]\label{prop:chain}
+There exist \(0<\kappa\le0.01\) and an integer \(M\) such that
+every sequence \(x_0,\ldots,x_n\) of integers whose \(n\) successive
+steps satisfy \eqref{eq:slow} has \(n\le M\).
+\end{proposition}
+
+A pair of slow steps produces a point in the plane. Off a fixed
+algebraic locus the initial integer is bounded. On that locus we
+obtain only a bound on a quotient. We will see that the latter
+suffices, even for paths traversing many different quotients.
+
+\subsection{Two adjacent steps}
+
+\begin{lemma}[Assuming V]\label{lem:labels}
+For some \(0<\kappa\le0.01\) and positive integer \(B\), if both
+\(x\to y\) and \(y\to z\) are slow, then \(F(x)/y^2\le B\).
+\end{lemma}
+\begin{proof}
+Fix \(P,C\) from \eqref{eq:V} in dimension two at \(\eta=1/24\).
+Write \(F(x)=D y^2,\ F(y)=E z^2\), with \(D,E\) positive integers,
+and \(X=\log x,\ Y=\log y,\ Z=\log z\). The radical of
+\[
+ x^3(x^3-1)y^3(y^3-1)
+\]
+divides \(x(x-1)D\,y(y-1)E\,z\). In particular the occurrences of
+\(y\) in the first and second contacts cost just one copy of \(y\)
+in this upper bound. Using \(F(x)\le2x^2\) and \(F(y)\le2y^2\)
+gives a logarithmic bound
+\[
+ 2X+2Y+Z+\log D+\log E
+ \le4X+2Y-Z+2\le6X-Z+2 .
+\]
+If \(P(x^3,y^3)\ne0\), then
+\[
+ \tfrac{23}{24}(3X+3Y)\le6X-Z+2+C .
+\]
+For \(\kappa\le0.01\), \(Y\ge0.99X\) and \(Z\ge0.99^2X\).
+The coefficient gap exceeds \(1/2\), giving \(X\le2(C+2)\).
+
+Now choose a monomial \(c_{mn}Z_1^mZ_2^n\) of \(P\) with nonzero
+coefficient, maximizing first \(l=m+n\) and then \(m\).
+Decrease the positive tolerance if necessary so \(3\kappa l\le1\).
+For every other monomial with nonzero coefficient,
+\begin{equation}\label{eq:dominant}
+ \frac{x^{3i}y^{3j}}{x^{3m}y^{3n}}\le\frac yx .
+\end{equation}
+For \(i+j=l\) the ratio is \((y/x)^{3(m-i)}\).
+For \(i+j<l\) it is at most
+\(x^{3(l-1)}/y^{3l}\le x^{-3+3\kappa l}\le x^{-2}\).
+If \(P(x^3,y^3)=0\), the triangle inequality and
+\eqref{eq:dominant} give
+\[
+ \frac xy\le
+ \frac{\sum_{(i,j)\ne(m,n)}|c_{ij}|}{|c_{mn}|}.
+\]
+When the polynomial is a single monomial the zero case cannot occur.
+In either case \(x/y\) is bounded by a fixed constant \(L\ge1\).
+Take \(B=\lceil2L^2\rceil\). This bounds \(D\).
+The choices of \(\kappa,B\) are made after choosing \(P,C\) and
+before choosing a path.
+\end{proof}
+
+\subsection{An unconditional estimate in terms of square classes}
+
+We encode the square class of a positive integer \(a\) by the finite set
+\(\pi(a)=\{p:v_p(a)\text{ is odd}\}\). Multiplication becomes symmetric
+difference. Thus a finite subgroup \(G\) is a family containing the
+empty set and closed under symmetric difference. It need not contain
+the singletons of the primes that occur in its members.
+
+We first give an elementary form of the classical norm bound for sums
+of square roots. For background on separation bounds see
+\cite{BFMS} and the discussion of the norm argument in
+\cite[pp.~1--2]{EHS}. We give the details to retain the dependence
+on the order of the group and to allow dependent square classes.
+
+\begin{lemma}[Unconditional]\label{lem:surds}
+Let \(G\) have order at most \(d\). Let \(A,B\) be finite sums of
+square roots of positive integers of classes in \(G\), allowing
+empty sums and repetitions. If \(A\ne B\) and
+\(M\ge\max(1,A+B)\), then
+\[
+ 1\le |A-B| M^{d-1}.
+\]
+\end{lemma}
+\begin{proof}
+Induct on \(d\). If \(G\) contains only the trivial class then both
+sums are integers. Otherwise choose a prime in some member of \(G\).
+Let \(H\) consist of the members omitting that prime. Its order \(h\)
+satisfies \(2h\le d\), by translating \(H\) by the chosen member.
+
+Split \(A=a+b\), \(B=c+e\), with \(a,c\) sums belonging to \(H\) and
+the remaining terms in the other coset. Put \(u=a-c,\ v=b-e\).
+If \(u=v\), then \(u\ne0\), and induction on \(a,c\) suffices since
+\(|A-B|=2|u|\). Otherwise
+\[
+ (A-B)(u-v)=(a^2+c^2+2be)-(b^2+e^2+2ac)
+\]
+is nonzero. Each parenthesis expands into a sum of the required form
+for \(H\). Their sum is \((a+c)^2+(b+e)^2\le M^2\).
+Induction gives \(1\le |A-B||u-v|M^{2h-2}\).
+Since \(|u-v|\le M\), the claim follows.
+\end{proof}
+
+\begin{proposition}[Unconditional]\label{prop:classes}
+Let \(d\ge1\) and \(x_0>\cdots>x_d\ge2\) be integers with
+\[
+ x_i^2+x_i+1=D_i x_{i+1}^2,\qquad D_i\in\N,\quad 0\le i<d.
+\]
+If the \(D_i\) have classes in a subgroup of order at most \(d\),
+then
+\begin{equation}\label{eq:classdrop}
+ x_d^{d+1}\le (8x_0)^d,\qquad
+ \log x_d < \left(1-\frac{1}{d+9}\right)\log x_0.
+\end{equation}
+Some step has \(\log x_{i+1}<(1-1/(d(d+9)))\log x_i\).
+The sizes of the \(D_i\) are unrestricted.
+\end{proposition}
+\begin{proof}
+Among the \(d+1\) initial products, including 1, two have the same
+class. Hence for some \(i<j\le d\),
+\(\prod_{t=i}^{j-1}D_t=e^2\) with \(e\) a positive integer.
+For \(i\le t\le j\) write
+\[
+ R_t=\prod_{u=i}^{t-1}\sqrt{D_u},\qquad
+ A=\sum_{t=i}^{j-1}R_t.
+\]
+Then \(R_i=1,\ R_j=e\). Every \(D_t\) is odd and exceeds 1, so
+\(R_{t+1}\ge\sqrt3 R_t\ge(12/7)R_t\). Summing the differences gives
+\(5A\le7(e-1)\).
+
+Subtracting squares gives
+\[
+ 2\sqrt{D_t}\,x_{t+1}=2x_t+1+\epsilon_t,\qquad
+ \epsilon_t=\frac{3}{2\sqrt{D_t}\,x_{t+1}+2x_t+1}
+             \in(0,1/x_{t+1}].
+\]
+Multiply by \(R_t\) and sum for \(i\le t<j\). For the integer
+\(m=2e x_j-2x_i\) we get
+\[
+ 0<m-A=\sum_{t=i}^{j-1}R_t\epsilon_t\le A/x_j .
+\]
+In particular \(0<m\le3A/2\). Lemma~\ref{lem:surds} applies to
+\(m,A\) with \(M=7e/2\), since \(m+A\le5A/2\le M\). Thus
+\[
+ x_j\le (m-A)M^{d-1}x_j\le A M^{d-1}\le M^d.
+\]
+Also \(x_i=e x_j-m/2\ge e x_j-21e/20\ge(19/40)e x_j\).
+It follows that \(M x_j\le8x_i\), whence
+\(x_j^{d+1}\le(8x_i)^d\). Monotonicity gives the first assertion.
+
+For every step \(x\to y\),
+\(3y^2\le x^2+x+1\le(13/9)x^2\) since \(x\ge3\).
+Thus \(4y<3x\) and \(8y^8<x^8\). Writing
+\(L=\log x_0-\log x_d\), we have \(d\log 8<8L\). Now
+\[
+ \log x_0\le(d+1)L+d\log 8<(d+9)L.
+\]
+One of the \(d\) logarithmic drops is at least \(L/d\), and
+\(\log x_i\le\log x_0\) gives the last assertion.
+\end{proof}
+
+\paragraph{Example.}
+Take \(x=572178747735122201989492\) and \(u=885554809183085740321\).
+Direct multiplication gives
+\[
+ F(x)=93u^2\cdot67^2,\qquad F(67)=93\cdot7^2 .
+\]
+Thus \(x,67,7\) satisfy the hypothesis with \(d=2\).
+The class of 93 alone generates the group, although the first
+quotient is \(93u^2\).
+
+\begin{corollary}[Unconditional]\label{cor:longprefix}
+Suppose \(x_0>\cdots>x_n\ge2\) has integer quotients as above.
+If \(d=2^B\le n\) and the first \(d\) quotients are all at most
+the positive integer \(B\), then
+\[
+ (n-d)^2\le x_d^2\le(64 B^d)^d.
+\]
+There is no condition on the sizes of the remaining quotients.
+\end{corollary}
+\begin{proof}
+The subsets of the primes up to \(B\) form a group of order at most \(d\)
+containing all the initial classes. Multiplication gives
+\(x_0^2\le B^d x_d^2\). Square the first inequality of
+\eqref{eq:classdrop}, substitute and cancel \(x_d^{2d}\).
+The remaining length is at most \(x_d\) by strict decrease.
+\end{proof}
+
+\begin{corollary}[Unconditional]\label{cor:slowrows}
+In an odd perfect number, suppose \(x_0>\cdots>x_d\ge2\), with \(d\ge1\),
+satisfy \eqref{eq:slow} at tolerance \(1/(d(d+9))\).
+If \(x_i\) is a prime of exponent two in the number for every
+\(0\le i<d\), then \(d<2^{t+1}\).
+\end{corollary}
+\begin{proof}
+The prime 2 does not divide these rows. For \(p\notin\mathcal R\)
+dividing \(F(x_i)=s_{x_i}\) the entire exponent \(v_p(N)\)
+occurs in this row. It is even unless \(p\) is the special prime.
+Division by \(x_{i+1}^2\) does not change the square class. Hence all
+the classes are supported on at most \(t+1\) primes. Their group
+has order at most \(2^{t+1}\). If this is at most \(d\),
+Proposition~\ref{prop:classes} contradicts the assumed slowness.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:chain}]
+Obtain \(\kappa,B\) from Lemma~\ref{lem:labels}. Take \(d=2^B\).
+Decrease \(\kappa\) to \(\min(\kappa,1/(d(d+9)))\).
+If \(n>d\), each of the first \(d\) quotients has a following
+step and is therefore at most \(B\). Their classes are contained
+in the group of subsets of the primes up to \(B\).
+Proposition~\ref{prop:classes} gives a contradiction.
+We can take \(M=d\), without bounding the last quotient.
+\end{proof}
+
+\section{Repeated primes and a weighted forest}\label{sec:transfer}
+
+Assume \eqref{eq:V}. Return to an odd perfect \(N\). The vertices are
+the primes dividing \(N\), with weights \(w_x=a_x\log x\ge1\).
+Call a vertex ordinary if it is different from the special prime,
+which we denote by \(q\) in this section. Fix the tolerance \(\kappa\)
+and bound \(M\) of Proposition~\ref{prop:chain}. For \(0<\theta<1\)
+choose \(\rho\) so that
+\begin{equation}\label{eq:rho}
+ 0.99<\rho<1,\qquad
+ (1-\kappa)^{1-\theta}\le\rho^{2(M+2)},\qquad
+ \delta=(1-\rho)/10.
+\end{equation}
+Such a \(\rho\) exists since the left side of the middle inequality
+is less than one. In particular \(0<\delta<0.001\), and \(\delta\)
+does not depend on the base \(b>1\) in Theorem~\ref{thm:four}.
+
+\subsection{The rows on which mass must move}
+
+For an arbitrary set \(S\) of \(s\) primes, use \(E=E_\delta(S)\)
+and \(B_x(S),J(S)\) from \eqref{eq:cost}--\eqref{eq:bill}. We have
+\begin{equation}\label{eq:sumfee}
+ \delta\sum_{x\in E}w_x
+ \le\sum_{x\mid N}B_x(S)=\sum_{p\in\mathcal R\setminus S}d_p\log p
+ \le2J(S),
+\end{equation}
+as \(d_p\le2(d_p-1)\) for \(d_p\ge2\).
+
+Let \(G\) consist of the special vertex \(q\), the unique vertex
+supplying \(q\) if there is just one, and all vertices \(x\) for which
+\begin{equation}\label{eq:quiet}
+ \log\rad [s_x]_{S^c}
+ \le\big((1-\delta)(a_x+1)-2\big)\log x.
+\end{equation}
+Here a vertex \(x\) supplies \(p\) if \(p\mid s_x\). By
+Corollary~\ref{cor:rows}, for each \(b>1\) there is \(A\ge1\) depending
+only on \(\delta,b\) and the input such that
+\begin{equation}\label{eq:stop}
+ |G|\le A b^s .
+\end{equation}
+We call vertices outside \(G\cup E\) active. The sets \(G,E\) need
+not be disjoint. For an active \(x\) define its children by
+\[
+ Y_x=\{y:y\mid N,\ y\ne q,\ y\notin S\cup\mathcal R,\ y\mid s_x\},
+\]
+with \(y\) prime. Give inactive vertices no children. Each child has
+only one parent, since it is supplied by only one row. The full
+power \(y^{a_y}\) must divide \(s_x\), by the valuation at \(y\)
+in \(\prod_x s_x=2N\). All these powers for one row divide \(s_x\)
+jointly. Thus
+\begin{equation}\label{eq:kid}
+ 2\sum_{y\in Y_x}\log y\le\sum_{y\in Y_x}w_y
+ \le \log s_x\le w_x+1
+\end{equation}
+for active \(x\), since each child is ordinary and \(s_x<2x^{a_x}\).
+
+\begin{lemma}\label{lem:active}
+For every active vertex \(x\),
+\[
+ a_x=2,\qquad \sum_{y\in Y_x} w_y\ge\rho w_x.
+\]
+For each child \(y\) of \(x\) we have \(y<x,\ y^2\mid F(x)\) and
+\(w_y\le w_x\).
+\end{lemma}
+\begin{proof}
+The row at \(x\) is ordinary, hence its sum is odd. Every prime of
+\(s_x\) outside \(S\) either occurs in multiple rows or is an ordinary
+child. Indeed a uniquely supplied special prime would have put
+\(x\) in \(G\). Consequently
+\[
+ \log\rad [s_x]_{S^c}=B_x(S)+\sum_{y\in Y_x}\log y .
+\]
+Since \eqref{eq:quiet} fails and \(x\notin E\), writing \(a=a_x\)
+gives
+\begin{equation}\label{eq:force}
+ \big(a-1-\delta(2a+1)\big)\log x
+       <\sum_{y\in Y_x}\log y\le(a\log x+1)/2.
+\end{equation}
+If \(a\ge4\), then \(a/2-1-\delta(2a+1)>1/2\) and
+\(\log x\ge\log3>1\), a contradiction. Thus \(a=2\) by parity.
+Equations \eqref{eq:force} and \eqref{eq:kid} give a total child
+weight greater than \((1-5\delta)w_x\ge\rho w_x\).
+
+For a child \(y\), \(y^{a_y}\) is a square dividing
+\(F(x)=x^2+x+1<(x+1)^2\). Therefore
+\(y^2\le y^{a_y}\le x^2\). Equality \(y=x\) is impossible since
+\(F(x)\equiv1\bmod x\). All three conclusions follow.
+\end{proof}
+
+It follows in particular that the graph is a forest. Both facts,
+strict decrease and unique parentage, will be used below.
+
+\subsection{Compensating for slow edges}
+
+For any integer \(x\ge2\), let \(d(x)\) be the greatest length
+of a path starting at \(x\) consisting entirely of slow steps. Allow
+a path of length zero. This maximum exists and is at most \(M\), by
+Proposition~\ref{prop:chain}. It includes paths outside our forest.
+Define
+\[
+ l_x=\begin{cases}
+  1+d(x)&\text{if }x\text{ is active},\\
+  0&\text{otherwise},
+ \end{cases}
+ \qquad f_x=\rho^{2l_x},\qquad c=\rho^{2(M+1)} .
+\]
+Thus \(0<c\le f_x\le1\).
+\begin{lemma}\label{lem:transfer}
+At each active \(x\),
+\begin{equation}\label{eq:send}
+ f_x w_x^\theta\le\rho\sum_{y\in Y_x} f_y w_y^\theta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(y\in Y_x\) we claim that
+\[
+ f_x(w_y/w_x)^{1-\theta}\le\rho^2 f_y.
+\]
+If \(w_y<(1-\kappa)w_x\), this follows from \eqref{eq:rho} and
+\(\rho^{2(M+2)}=\rho^2c\). Otherwise, when \(y\) is active, both
+exponents are two and \(x\to y\) is slow by Lemma~\ref{lem:active}.
+Prepending that edge gives \(d(x)\ge d(y)+1\). Thus \(l_x\ge l_y+1\),
+which also holds when \(y\) is inactive. Now \(f_x\le\rho^2 f_y\)
+and \(w_y\le w_x\), as required.
+
+Multiply the claim by \(w_x^{1-\theta}w_y^\theta\) and sum.
+The left side sums to at least \(\rho f_x w_x\) by
+Lemma~\ref{lem:active}. Division gives \eqref{eq:send}.
+\end{proof}
+
+\subsection{Separating two kinds of terminal vertices}
+
+Although \(|G|\) is small, the weights of its vertices need not be
+bounded. The following argument confines their effect to a small
+set of vertices to which we can apply Theorem~\ref{thm:one}.
+
+\begin{lemma}\label{lem:discount}
+Let a finite set of positive integer vertices have child sets \(Y_x\)
+with \(y<x\) for \(y\in Y_x\), and each vertex a child at most once.
+Let \(0<\rho<1\), \(0<c\le f_x\le1\), and \(v_x>0\) satisfy
+\(v_y\le v_x\) for \(y\in Y_x\). Suppose
+\[
+ f_xv_x\le\rho\sum_{y\in Y_x}f_yv_y
+ \qquad (x\notin G\cup E).
+\]
+With \(L=2/(c(1-\rho))\) there is a set \(Z\) with
+\[
+ |Z|\le L|G|,\qquad
+ \sum_{x\notin Z}v_x\le L\sum_{x\in E}v_x,\qquad
+ \#\{\text{vertices}\}\le L(|G|+|E|).
+\]
+\end{lemma}
+\begin{proof}
+Define nonnegative numbers \(g_x\) in increasing order of \(x\) by
+\[
+ g_x=\ind_{x\in G}+\rho\sum_{y\in Y_x}g_y .
+\]
+Summing over \(x\) and using unique parentage gives
+\((1-\rho)\sum g_x\le |G|\). Take \(Z=\{x:g_x\ge c/2\}\).
+It has the claimed cardinal bound.
+
+Write \(u_x=(f_x-g_x)^+v_x\). On \(G\) we have \(u_x=0\).
+For \(x\notin G\cup E\),
+\[
+ (f_x-g_x)v_x\le
+ \rho\sum_{y\in Y_x}(f_yv_y-g_yv_x)
+ \le\rho\sum_{y\in Y_x}(f_y-g_y)^+v_y.
+\]
+The right side is nonnegative, hence \(u_x\) satisfies this same
+upper bound. On \(E\) use \(u_x\le v_x\).
+Summing again gives \((1-\rho)\sum u_x\le\sum_{x\in E}v_x\).
+Outside \(Z\), \(u_x\ge cv_x/2\), which proves the second conclusion.
+
+Finally, \(f_xv_x\le\rho\sum f_yv_y\le\rho v_x\sum f_y\)
+at the required vertices. Divide by \(v_x>0\) to apply the same
+argument with all weights one. It uses the same \(Z\) and bounds
+the number of vertices outside \(Z\) by \(L|E|\).
+\end{proof}
+
+\subsection{Conclusion of the repeated-prime bounds}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+Use Lemma~\ref{lem:discount} with \(v_x=w_x^\theta\), permitted by
+Lemmas~\ref{lem:active} and~\ref{lem:transfer}. From
+\eqref{eq:stop} and \eqref{eq:sumfee} we obtain
+\begin{align*}
+ k&\le L(Ab^s+|E|),\qquad |Z|\le LA b^s,\\
+ \sum_{x\notin Z}w_x^\theta
+   &\le L\sum_{x\in E}w_x^\theta
+    \le L\sum_{x\in E}w_x\le(2L/\delta)J(S).
+\end{align*}
+Here \(w_x\ge1\). Theorem~\ref{thm:one} with \(D=Z\) gives
+\[
+ U\le\left(7+\sum_{x\notin Z}w_x\right)4^{|Z|}.
+\]
+For nonnegative \(a_i\), \((\sum a_i)^\theta\le\sum a_i^\theta\),
+as follows for a positive sum by adding
+\(a_i\le a_i^\theta(\sum a_j)^{1-\theta}\) and dividing. The zero
+case is immediate. Raising the last bound to
+\(\theta\) thus yields
+\[
+ U^\theta\le\left(7+\sum_{x\notin Z}w_x^\theta\right)4^{|Z|}.
+\]
+Take \(C=\max(1,LA,2L/\delta)\). This proves
+\eqref{eq:cover}--\eqref{eq:height}. For \eqref{eq:repeated} take
+\(\theta=1/2\) and \(S=\mathcal R\), so \(E=\varnothing\).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:mass}]
+For \(t\le D\log k\), choose \(b>1\) with \(D\log b<1\).
+Then \eqref{eq:repeated} gives \(k^{1-D\log b}\le C_b\).
+Apply \eqref{eq:basic}.
+
+For the second assertion take \(\theta=1/2\) and
+\(b=\exp(1/(2(D+1)))\) in \eqref{eq:cover}.
+For \(s\le D\log k\) we have \(b^s\le\sqrt k\), so
+\(k\le C(\sqrt k+|E|)\).
+When \(k\ge(4C)^2\), at least \(k/(4C)\) members of \(E\) exceed
+\(\sqrt k\). Indeed \(C\sqrt k\le k/4\) and at most \(\sqrt k\)
+members can fail the size test. Thus
+\(\sum_{x\in E}w_x\ge k\log k/(8C)\).
+Use \eqref{eq:sumfee} to get \(c_D=\delta/(16C)\).
+
+For the last assertion put \(\theta=(1+\beta)/2\) and again choose
+\(D\log b<1\), \(b>1\). If \(J(S)\le U^\beta\) and
+\(s\le D\log\log U\), then \eqref{eq:height} implies
+\[
+ (\theta-\beta)\log U
+ \le\log(7+C)+C b^s\log4
+ \le\big(\log(7+C)+C\log4\big)(\log U)^{D\log b}.
+\]
+Here it suffices to consider \(\log U\ge1\).
+This bounds \(U\), as required.
+\end{proof}
+
+\paragraph{What remains open.}
+The estimates distinguish each occurrence of a prime in a different
+row. They do not bound the number of primes free to play this role.
+Even if a large proportion of rows have exponent two, a value of
+\(x^2+x+1\) may have many prime divisors that are supplied elsewhere
+as well. In \eqref{eq:cover} such rows can belong to \(E\).
+In \eqref{eq:repeated} no choice of a fixed \(b>1\) gives a bound
+on \(k\) when \(t\) is comparable with \(k\). Taking \(b\) to one
+as \(N\) varies would also change the constant and the dimension in
+the joint count. Thus neither the count nor the path bound removes
+the obstruction from an unrestricted number of prime factors.
+
+\section{Formal scope}\label{sec:formal}
+\begingroup
+\raggedright
+
+The accompanying development uses Lean 4.24.0 and Mathlib v4.24.0.
+Names here omit the prefix \code{OPN.} The file \code{Conventions.lean}
+states the main results in the notation of the introduction, using
+\code{Nat.Perfect}, finite products, sums over divisors, prime
+factorization and real logarithms. The equivalence
+\code{perfect_iff} identifies odd perfection with oddness and the
+divisor-sum equation. Exact division in \(i_q\) is
+\code{opn.index_divides}. In finite-set counts the conclusions include
+finiteness, so that the value assigned by Lean to the natural
+cardinality of an infinite set cannot make a bound vacuous.
+
+\paragraph{Boundary of the implications.}
+The only outside mathematical inputs beyond Lean and Mathlib are
+explicit arguments. The propositions \code{BInput} and \code{VInput}
+have one field each. Their equivalences \code{Article.read_B} and
+\code{Article.read_V} give exactly the inequalities in
+\eqref{eq:B} and \eqref{eq:V}. Neither field mentions perfect numbers,
+selections of primes, paths or counting estimates. The iteration
+defining \(K\) takes place in the reals. In \(\V\) the polynomial
+is an ordinary multivariate polynomial over \(\Q\) indexed by
+\(\{0,\ldots,j-1\}\). The formalization begins with the arithmetic
+specializations. It does not verify the two source manuscripts or
+the geometric specialization in Section~\ref{sec:pins}.
+It does prove the uses of the polynomial, including interpolation,
+the bounds off the zero set and the estimates on it.
+
+\paragraph{Height.}
+Theorem~\ref{thm:one} is \code{Article.one}.
+\code{Table.profile_at} handles the changing cut and
+\code{Table.deletion} the initial cost of leaving rows out.
+\code{Table.deletion_number} specializes to integers.
+\code{desc_example} checks the example with a composite base.
+For Theorem~\ref{thm:two} see \code{Article.two}. Within
+\code{Table.Genuine}, the rigid transition is \code{rigid},
+the exclusion of a block is \code{no_six}, and the passage through
+a sum of losses to the numerical saving is \code{saved}.
+\code{Table.growth_number} returns to prime factorization.
+
+\paragraph{Uniform counts.}
+The two conclusions of Theorem~\ref{thm:three} are
+\code{Article.three_B} and \code{Article.three_V}.
+For the first, \code{quadratic_count} uses the packing argument
+\code{shared_word}, and \code{count_values} combines the ranges.
+For the second, see \code{peeled}, \code{grid_degree},
+\code{tall_count} and \code{count_window}. In both cases we first
+bound every finite selection of values, then pass to the whole set
+in \code{all_powers} and \code{all_windows}. The names
+\code{effective_signatures} and \code{subexp_signatures}
+refer to counts of prime bases paired with lengths. For pairs with
+a residual allowance see \code{Article.prime_pairs_B} and
+\code{Article.prime_pairs_V}, the latter giving
+Corollary~\ref{cor:rows}.
+
+\paragraph{Indices.}
+Corollary~\ref{cor:intro} uses \code{Article.uniform_index},
+\code{Article.all_indices_V} and \code{Article.uniform_radical}.
+For an effective estimate at any component see
+\code{Article.all_indices_B}.
+The statement \code{no_exclusions} gives the bound on the integer
+without testing any polynomial. The moving length estimates are
+\code{effective_lengths}, \code{subexp_lengths},
+\code{effective_volume} and \code{subexp_volume}.
+The estimates for deletion from the index use
+\code{effective_spread} and \code{subexp_spread} with
+multiplicities, then \code{effective_radical} and
+\code{subexp_radical} without them. The proof of \eqref{eq:diverge}
+uses \code{layered_bound}, \code{arbitrary_weight} and
+\code{index_divergence}.
+
+\paragraph{Unconditional paths.}
+The proof of Proposition~\ref{prop:classes} is
+\code{Article.class_block}. The argument proceeds from
+\code{Chain.root_gap} via \code{Chain.class_repeat},
+\code{Chain.drift_bound} and \code{Chain.surd_drift} to
+\code{Chain.contract} and \code{Chain.strong_drop}.
+\code{Meet.equal_class_example} checks the numerical identities.
+For Corollaries~\ref{cor:longprefix} and~\ref{cor:slowrows} see
+\code{Chain.bounded_prefix} and \code{Article.slow_rows}.
+
+\paragraph{Shared primes.}
+\code{Article.quotient_eq} and \code{Article.two_suppliers}
+identify the integer \(Q\) and the distinct rows defining the
+repetition condition. The proof of Theorem~\ref{thm:four} runs
+through \code{Chain.bounded_labels}, \code{Chain.finite_slope},
+\code{Rate.propagate} and \code{Forest.count_nodes}.
+The inequalities \eqref{eq:cover} and \eqref{eq:height} are combined
+in \code{Meet.repeated_budget} and \code{Article.four_general}, and \eqref{eq:repeated} is
+\code{Article.four}. For the three conclusions of
+Corollary~\ref{cor:mass} see \code{Article.four_finite},
+\code{Article.four_mass} and \code{Article.four_diffuse}, respectively.
+
+\paragraph{Verification and authorship.}
+\code{Check.lean} lists statements and logical dependencies.
+\code{Kernel.lean} replays the project declarations in a fresh
+environment containing just the imported libraries. It checks the
+input assignment through both types and proof dependencies.
+Of 711 named proofs, 574 involve neither input, 94 involve \(\B\)
+alone and 43 involve \(\V\) alone. The two equivalences describing
+the inputs are included in these counts. Each named proof can use
+the standard principles of propositional extensionality, classical
+choice and soundness of quotients.
+
+This AI-collaborative preprint includes AI-assisted mathematical
+research, writing and formalization. It has not been peer reviewed.
+Kernel checking concerns the formal statements. The correspondence
+with the prose, the external hypotheses and the comparisons with
+the literature require separate scrutiny.\par
+\endgroup
+
+\begingroup
+\small
+\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt plus 1pt}
+
+\bibitem{AK} P.~Acquaah and S.~Konyagin,
+\href{https://doi.org/10.1142/S1793042112500935}{On prime factors of odd perfect numbers},
+\emph{Int. J. Number Theory} \textbf{8} (2012), 1537--1540.
+
+\bibitem{Afif} A.~Afif,
+An autonomous asymptotic exclusion for the Hagis--McDaniel conjecture and
+odd solutions of the abundancy equation \(A\sigma(N)=BN\),
+preprint, \zen{25502457}.
+
+\bibitem{BFMS} C.~Burnikel, R.~Fleischer, K.~Mehlhorn and S.~Schirra,
+\href{https://doi.org/10.1007/s004530010005}{A strong and easily computable
+separation bound for arithmetic expressions involving radicals},
+\emph{Algorithmica} \textbf{27} (2000), 87--99.
+
+\bibitem{BYU} BYU Computational Number Theory Group,
+Odd, spoof perfect factorizations, \arx{2006.10697v1}.
+
+\bibitem{CL} S.-C.~Chen and H.~Luo,
+Bounds for odd \(k\)-perfect numbers, \arx{1102.4397v1}.
+
+\bibitem{CL2} S.-C.~Chen and H.~Luo,
+Odd multiperfect numbers, \arx{1102.4396v1}.
+
+\bibitem{CT} Y.-G.~Chen and C.-E.~Tang,
+\href{https://doi.org/10.1017/S0004972713000488}{Improved upper bounds for odd multiperfect numbers},
+\emph{Bull. Aust. Math. Soc.} \textbf{89} (2014), 353--359.
+
+\bibitem{Dris} J.~A.~B.~Dris,
+A new approach to odd perfect numbers via GCDs,
+\arx{2202.08116v1}.
+
+\bibitem{DL} J.~A.~B.~Dris and F.~Luca,
+A note on odd perfect numbers, \arx{1103.1437v6}.
+
+\bibitem{EHS} F.~Eisenbrand, M.~Haeberle and N.~Singer,
+An improved bound on sums of square roots via the subspace theorem,
+\arx{2312.02057v1}.
+
+\bibitem{Goel} D.~Goel,
+\(S\)-unit counts are subexponential. Minimal elliptic integral points
+are uniformly bounded, \hexref{2612.01636v1}.
+
+\bibitem{GO} T.~Goto and Y.~Ohno,
+\href{https://doi.org/10.1090/S0025-5718-08-02050-4}{Odd perfect numbers have a prime factor exceeding \(10^8\)},
+\emph{Math. Comp.} \textbf{77} (2008), 1859--1868.
+
+\bibitem{Gour} P.~Gourseaud,
+\emph{perfect-number}. A Lean 4 library for classical, unconditional,
+and conditional results on perfect numbers, \zen{25443767}.
+
+\bibitem{GourC} P.~Gourseaud,
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000143}{Palomar registration 143},
+23 December 2026,
+\href{https://github.com/p-gourseaud/odd_perfect_abc_finiteness/blob/1326ac5f17fa014c4d98b35ac057f8d706191d97/Challenge.lean\#L142-L182}{\code{Challenge.lean}, lines 142--182},
+blob \code{99c66182359641949b6d49dc2aa96c1f4ed2adc2}.
+
+\bibitem{Hare} K.~G.~Hare,
+New techniques for bounds on the total number of prime factors of an
+odd perfect number, \arx{math/0501070}.
+
+\bibitem{Huang} H.~Huang,
+A power saving for every prime divisor of an odd perfect number,
+\hexref{2612.05683v1}.
+
+\bibitem{Hughes} T.~B.~Hughes,
+Odd perfect numbers with equal non-special exponents \(r-1\).
+Exclusion for every odd prime \(r\le167\) in Lean~4,
+\hexref{2612.05615v1}.
+
+\bibitem{LP} F.~Luca and C.~Pomerance,
+\href{https://nyjm.albany.edu/j/2010/16-3.html}{On the radical of a perfect number},
+\emph{New York J. Math.} \textbf{16} (2010), 23--30.
+
+\bibitem{Mant} M.~Mantovanelli,
+Certified minimal-prime branch closures for odd perfect numbers,
+\arx{2607.04365} (withdrawn).
+
+\bibitem{N03} P.~P.~Nielsen,
+\href{https://mathdept.byu.edu/~pace/upper_bound_web.pdf}{An upper bound for odd perfect numbers},
+\emph{Integers} \textbf{3} (2003), A14.
+
+\bibitem{N15} P.~P.~Nielsen,
+\href{https://doi.org/10.1090/S0025-5718-2015-02941-X}{Odd perfect numbers, Diophantine equations, and upper bounds},
+\emph{Math. Comp.} \textbf{84} (2015), 2549--2567.
+
+\bibitem{OR} P.~Ochem and M.~Rao,
+\href{https://doi.org/10.1090/S0025-5718-2012-02563-4}{Odd perfect numbers are greater than \(10^{1500}\)},
+\emph{Math. Comp.} \textbf{81} (2012), 1869--1877.
+
+\bibitem{OZ} P.~Ochem and J.~Zelinsky,
+On odd perfect numbers with exactly one even exponent greater than 2,
+\arx{2607.19746}.
+
+\bibitem{B} OpenAI,
+\emph{The \(abc\) conjecture}, 11 December 2026, \pinB.
+Commit \code{25d68c071b4859f800ddbe07a3d51f37830104d2},
+blob \code{c6e8f56d4b1fc5666b332365ca69c2824d4130ac}.
+
+\bibitem{V} OpenAI,
+\emph{Vojta's conjecture and strong Bombieri--Lang}, 11 December 2026,
+\pinV. Commit \code{25d68c071b4859f800ddbe07a3d51f37830104d2},
+blob \code{4db3eaad8ae5815550a79cc4557238422d28d919}.
+
+\bibitem{PM} S.~Pineda Montoya,
+Shifted perfect powers and the size of Diophantine tuples with
+varying exponents, \hexref{2612.02762v1}.
+
+\bibitem{Pollack} P.~Pollack,
+\href{https://doi.org/10.4169/amer.math.monthly.119.08.670}{Finiteness theorems for perfect numbers and their kin},
+\emph{Amer. Math. Monthly} \textbf{119} (2012), 670--681.
+
+\bibitem{Stone} A.~Stone,
+Improved upper bounds for odd perfect numbers -- Part I,
+\emph{Integers} \textbf{24} (2024), A114, \zen{14547960}.
+
+\bibitem{Grid} \emph{Sums of two powerful numbers and canonical
+heights of rational maps}, \hexref{2612.01710v1}.
+
+\bibitem{Taylor} B.~A.~Taylor,
+A radical bound below three fifths for perfect numbers,
+\hexref{2612.01892v1}.
+
+\bibitem{Toth} L.~T\'oth,
+Odd spoof multiperfect numbers of higher order, \arx{2510.01752}.
+
+\bibitem{Wallisch} P.~Wallisch,
+Products of geometric sums and prime exponents in odd primitive
+nondeficient numbers, \arx{2612.17714}.
+
+\bibitem{Xin} Q.~Xin,
+Improved bounds for the radical and prime factors of odd perfect
+numbers, preprint, \zen{25191348}.
+
+\bibitem{Yform} T.~Yamada,
+A new upper bound for odd perfect numbers of a special form,
+\arx{1706.09341v3}.
+
+\bibitem{Yeq} T.~Yamada,
+An exponential Diophantine equation related to odd perfect numbers,
+\arx{1802.09195v2}.
+
+\bibitem{Y20} T.~Yamada,
+\href{https://doi.org/10.5802/jtnb.1121}{On finiteness of odd superperfect numbers},
+\emph{J. Th\'eor. Nombres Bordeaux} \textbf{32} (2020), 259--274.
+
+\bibitem{YK} T.~Yamada,
+On a theorem of Kanold on odd perfect numbers, \arx{2312.17059v2}.
+
+\bibitem{ZelP} J.~Zelinsky,
+Upper bounds on the second largest prime factor of an odd perfect
+number, \arx{1810.11734v3}.
+
+\bibitem{Zel} J.~Zelinsky,
+On the number of total prime factors of an odd perfect number,
+\arx{1810.13063v3}.
+
+\bibitem{HZ} H.~Zhang,
+Sums of two powerful numbers under truncated Vojta on products of lines,
+research draft, 12 December 2026,
+\href{https://github.com/LogTruSoul/number-theory-notes/blob/d2ffad333787480d26a2b146cefe11c272e89dc9/Erdos943.tex\#L84-L95}{Lemma~3, lines 84--95},
+blob \code{dfed7b20acb34b358bcb6e68fcea6dbc1101a8be}.
+
+\bibitem{ZY} Y.~Zhang and Y.~Yang,
+A conditional higher \(abc\) bound without exceptional nondegenerate
+tuples, \hexref{2612.02020v1}.
+
+\end{thebibliography}
+\endgroup
+\end{document}
